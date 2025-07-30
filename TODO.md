@@ -1,4 +1,5 @@
 ## In progress
+- Mettre data-nosnippet sur commonSlices
 - projectFeedSlice: Finish Animation sticky (blur and scale) 
 - Page transition (VPageTitle: Reveal animation (and others elements))
 
