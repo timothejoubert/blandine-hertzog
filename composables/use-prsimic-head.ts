@@ -24,7 +24,7 @@ export function usePrismicHead(webResponse?: ReachableDocument) {
 
     // ALTERNATE LINKS
     const alternateLinks = [
-        ...(webResponse?.alternate_languages || []), 
+        ...(webResponse?.alternate_languages || []),
         { id: 'default', type: webResponse?.type || '', lang: I18N_DEFAULT_LOCALE }
     ]
 
