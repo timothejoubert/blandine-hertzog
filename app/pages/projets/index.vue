@@ -81,6 +81,7 @@ const renderedProjects = computed(() => {
                     :class="$style.item"
                     root-tag="li"
                     :project="project"
+                    :priority="index === 0"
                     :skeleton="isPending || !project"
                 />
             </ul>

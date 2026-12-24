@@ -6,6 +6,7 @@ interface VProjectCardProps {
     skeleton?: boolean
     rootTag?: string
     size?: 'fullwidth' | 'half'
+    priority?: boolean
 }
 
 const props = defineProps<VProjectCardProps>()
@@ -70,6 +71,8 @@ const rootEl = useTemplateRef<HTMLElement>('rootRef')
                     ar: imageDimension.width / imageDimension.height, 
                 }"
                 :class="$style.image"
+                :loading="priority ? 'eager' : 'lazy'"
+                :fetchpriority="priority ? 'high' : undefined"
             />
             <div
                 v-else

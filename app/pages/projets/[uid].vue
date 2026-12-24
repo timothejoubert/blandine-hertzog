@@ -52,6 +52,8 @@ const slices = computed(() => documentData.value.slices || [])
             <VPrismicImage 
                 v-if="image"
                 :image-field="image"
+                loading="eager"
+                :img-attrs="{ fetchpriority: 'high' }"
                 :class="$style.media"
             >
                 <VPictureSource
