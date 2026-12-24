@@ -1,5 +1,5 @@
+import { isFilled, type LinkField } from '@prismicio/client'
 import { getPageUrl } from '~/utils/url'
-import { SITE_CREATOR, SITE_OWNER_JOB_TITLE } from '~/constants/schema-org'
 import type { ReachableDocument } from '~/types/api'
 import type { ProjectPageDocument, SettingsDocument } from '~~/prismicio-types'
 
@@ -30,6 +30,10 @@ function getBreadcrumb(items: { name: string, url: string }[]) {
     }
 }
 
+function getLinkUrl(link: LinkField) {
+    return isFilled.link(link) ? link.url : undefined
+}
+
 export function usePrismicSchemaOrg(document: ReachableDocument, settings?: SettingsDocument['data']) {
     const { site } = useRuntimeConfig().public
     const { path } = useRoute()
@@ -45,7 +49,17 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
             '@type': 'Person',
             ...identity,
             name,
-            'jobTitle': SITE_OWNER_JOB_TITLE,
+            'jobTitle': settings?.owner_job_title || undefined,
+            'description': settings?.owner_description || undefined,
+            'image': settings?.owner_image?.url?.split('?')[0],
+            'address': settings?.owner_city
+                ? {
+                    '@type': 'PostalAddress',
+                    'addressLocality': settings.owner_city,
+                    'addressCountry': settings.owner_country || undefined,
+                }
+                : undefined,
+            'knowsAbout': settings?.owner_skills?.map(skill => skill.name).filter(skill => !!skill),
             'url': homeUrl,
             'email': settings?.email || undefined,
             'sameAs': settings?.socials.map(social => social.external_url).filter(url => !!url),
@@ -54,10 +68,22 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
             '@type': 'WebSite',
             '@id': `${homeUrl}#website`,
             name,
+            'description': settings?.site_description || undefined,
             'url': homeUrl,
             'inLanguage': 'fr',
             'publisher': identity,
-            'creator': SITE_CREATOR,
+            // Who made the site, not its content. Same `@id` as the Person node of their own site
+            'creator': settings?.creators?.filter(creator => !!creator.name).map((creator) => {
+                const url = getLinkUrl(creator.link)
+
+                return {
+                    '@type': 'Person',
+                    '@id': url && `${getPageUrl(url)}#identity`,
+                    'name': creator.name,
+                    'jobTitle': creator.job_title || undefined,
+                    url,
+                }
+            }),
         },
         {
             '@type': getWebPageType(document),
@@ -75,7 +101,8 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
     ]
 
     if (document.type === 'project_page') {
-        const { title, image, creation_date, archived } = document.data
+        const { title, image, creation_date, archived, location } = document.data
+        const agencies = document.data.agencies?.filter(agency => !!agency.name)
         const listing = archived ? { name: 'Archives', path: '/archive' } : { name: 'Projets', path: '/projets' }
 
         // `client` is left out: it also holds schools, tools and fictional briefs
@@ -90,6 +117,10 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
                 'dateCreated': creation_date || undefined,
                 'keywords': document.tags.join(', ') || undefined,
                 'creator': identity,
+                'producer': agencies?.length
+                    ? agencies.map(agency => ({ '@type': 'Organization', 'name': agency.name, 'url': getLinkUrl(agency.link) }))
+                    : undefined,
+                'locationCreated': location ? { '@type': 'Place', 'name': location } : undefined,
             },
             getBreadcrumb([
                 { name: 'Accueil', url: homeUrl },

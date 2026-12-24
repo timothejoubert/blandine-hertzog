@@ -43,8 +43,9 @@ de `.env.sample`, sans quoi le sitemap échoue.
   échoue, pour ne pas déployer des listes vides.
 - Animations : la règle `prefers-reduced-motion` de `_common.scss` couvre le CSS ;
   une animation en JavaScript doit la vérifier avec `usePreferredReducedMotion()`.
-- `app/constants/schema-org.ts` : métier et créateur du site en dur, en attendant
-  les champs Prismic du starter.
+- Les données structurées (identité, créateur du site, agences) viennent des
+  documents Prismic `settings` et `project_page` : aucune valeur en dur. `client`
+  en est exclu, car il contient aussi des écoles et des projets fictifs.
 
 ## Notes de version
 
