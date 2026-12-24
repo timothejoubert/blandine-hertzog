@@ -55,6 +55,10 @@ RewriteCond %{REQUEST_SCHEME} =http [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://blandinehertzog.com%{REQUEST_URI} [R=301,L]
 
+# Le correcteur d'URL d'IONOS répond 300 avec une page HTML aux fichiers absents de /.well-known, au lieu de 404
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^\.well-known/ - [R=404,L]
+
 # Affichage de la page 404 générée par Nuxt
 ErrorDocument 404 /404.html
 
