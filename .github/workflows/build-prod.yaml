@@ -45,6 +45,9 @@ jobs:
             - name: Lint styles
               run: pnpm lint:css
 
+            - name: Run tests
+              run: pnpm test
+
             - name: Generate static site
               run: pnpm generate
               env:
