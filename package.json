@@ -28,7 +28,6 @@
         "@nuxtjs/prismic": "^5.6.0",
         "@prismicio/client": "^7.24.0",
         "@prismicio/vue": "^6.2.0",
-        "@rezo-zero/nuxt-stories": "^0.1.18",
         "@types/lodash": "^4.17.28",
         "@types/node": "~26.6.12",
         "eslint": "^10.17.0",

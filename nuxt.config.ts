@@ -6,7 +6,6 @@ import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from './app/constants/i18n'
 import { prismicDocumentRoutes } from './app/constants/prismic-page'
 import { PREVIEW_PATH } from './app/constants/prismic-preview'
 
-const isDev = process.env.NODE_ENV === 'development'
 const isProd = process.env.NUXT_PUBLIC_SITE_ENV === 'production'
 
 export default defineNuxtConfig({
@@ -14,7 +13,6 @@ export default defineNuxtConfig({
         '@nuxt/image',
         '@nuxtjs/prismic',
         '@nuxt/eslint',
-        '@rezo-zero/nuxt-stories',
         '@vueuse/nuxt',
         '@nuxt/icon',
         '@nuxtjs/i18n',
@@ -76,7 +74,6 @@ export default defineNuxtConfig({
         },
     },
     ignore: [
-        isDev ? undefined : 'pages/_stories/**',
         'assets/backup/**',
     ],
     site: {
@@ -252,12 +249,5 @@ export default defineNuxtConfig({
     sitemap: {
         sources: ['/api/sitemap'],
         exclude: ['/slice-simulator', PREVIEW_PATH, '/404', '/200'],
-    },
-    // https://github.com/rezozero/nuxt-stories
-    stories: {
-        root: ['app', 'components', 'stories'],
-        pattern: [
-            '**/*.stories.vue',
-        ],
     },
 })

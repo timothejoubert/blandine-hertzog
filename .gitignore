@@ -23,7 +23,6 @@ logs
 .env.*
 !.env.example
 !.env.sample
-!.env.stories
 
 
 # Local Netlify folder

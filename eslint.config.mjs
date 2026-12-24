@@ -10,12 +10,7 @@ export default withNuxt(
             'node_modules',
         ],
     },
-).append({
-    files: ['**/*.stories.vue'],
-    rules: {
-        'vue/multi-word-component-names': 'off',
-    },
-}).override('nuxt/vue/rules', {
+).override('nuxt/vue/rules', {
     rules: {
         'vue/max-len': ['warn', {
             code: 120,
