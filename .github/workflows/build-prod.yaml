@@ -105,6 +105,8 @@ jobs:
                   # full: Transfer all files (Does not delete files on remote host)
                   # delta:  Transfer only changed files (upload and delete) since last revision
                   sync: full
+                  # The action overwrites files in place: a page that got shorter kept the end of its previous version
+                  ftp-options: set mirror:overwrite false
                   artifacts: true
                   # Port for SFTP access to server
                   remote-port: 22
