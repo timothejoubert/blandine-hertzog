@@ -15,6 +15,8 @@ export function usePrismicFetchProjects(options: PrismicFetchDocumentsOptions = 
             },
         ],
         pageSize: options.pageSize || 20,
+        // Only what the lists display: the full documents weighed about 300 KB in every page
+        fetch: ['title', 'client', 'image', 'archived', 'creation_date'].map(field => `project_page.${field}`),
         filters: [filter.at('my.project_page.archived', isArchived)],
         ...options,
     })
