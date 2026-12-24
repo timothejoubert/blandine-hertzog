@@ -66,7 +66,7 @@ $flatter-background: color-mix(in srgb, $background-color, transparent 20%);
 
     &::after {
         position: fixed;
-        background-color: rgba(0, 0, 0, 40%);
+        background-color: rgb(0, 0, 0, 40%);
         content: '';
         inset: 0;
         opacity: 0;

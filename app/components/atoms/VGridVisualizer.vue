@@ -43,7 +43,7 @@ useEventListener('keydown', (e) => {
 
 .item {
     min-height: 100%;
-    background-color: rgba(255, 0, 0, 10%);
+    background-color: rgb(255, 0, 0, 10%);
     list-style: none;
 }
 </style>
