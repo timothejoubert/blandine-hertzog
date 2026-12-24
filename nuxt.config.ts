@@ -45,13 +45,6 @@ export default defineNuxtConfig({
                 { rel: 'manifest', href: '/site.webmanifest' },
                 { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#fff' },
             ],
-            script: [
-                isProd ? undefined : {
-                    src: `https://static.cdn.prismic.io/prismic.js?new=true&repo=${repositoryName}`,
-                    async: true,
-                    defer: true,
-                },
-            ],
         },
     },
     css: ['~/assets/scss/main.scss'],
@@ -95,7 +88,7 @@ export default defineNuxtConfig({
         minify: true,
         prerender: {
             // crawlLinks: true, // enabled by default with nuxt generate, not required
-            routes: ['/', '/llms.txt'] // add any routes to prerender (usefull for sitemap generation)
+            routes: ['/', '/llms.txt', `${PREVIEW_PATH}/`] // add any routes to prerender (usefull for sitemap generation)
         },
         routeRules: {
             '/**': {
@@ -120,8 +113,6 @@ export default defineNuxtConfig({
                 },
             },
             [PREVIEW_PATH]: {
-                prerender: false,
-                ssr: false, // Client-Side rendered
                 robots: false,
             },
             '/slice-simulator': {
@@ -245,7 +236,7 @@ export default defineNuxtConfig({
     robots: {
         // enabled: false, // Enabled will prevent to generate sitemap urls
         // provide simple disallow rules for all robots `user-agent: *`
-        disallow: ['/slice-simulator', '/prismic-preview'],
+        disallow: ['/slice-simulator', PREVIEW_PATH],
     },
     // https://www.nuxtseo.com/sitemap/getting-started/installation
     sitemap: {

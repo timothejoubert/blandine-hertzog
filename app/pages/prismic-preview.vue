@@ -1,28 +1,31 @@
 <script lang="ts" setup>
-const { document } = await usePrismicFetchDocument(undefined)
-// preview url exemple 
-// /prismic-preview?token=https://blandine-hertzog.prismic.io/previews/aApAZBEAACMAygXb?websitePreviewId=ZzUxtBIAACwAI9Jj&documentId=ZzTWWxIAACgAI0P5
+useSeoMeta({ title: 'Prismic Preview', robots: 'noindex, nofollow' })
 
-const route = useRoute()
-if(document.value?.url) {
-    await navigateTo({ 
-        path: document.value.url, 
-        query: { 
-            ...route.query, 
-        } 
-    })
-} else {
-    await navigateTo('/')
-} 
+// `usePrismicPreview` reads the token and the document id from the URL once mounted. On a statically generated
+// page, Nuxt hydrates on the prerendered path (without query) and restores the real URL, query included,
+// only after hydration: resolving the preview before that finds no token and redirects to the home.
+const isReady = ref(false)
+onNuxtReady(() => {
+    isReady.value = true
+})
 </script>
 
 <template>
-    <div>
-        <h1 class="text-h2">
-            Preview Page...
-        </h1>
-        <pre>document: {{ document }}</pre>
+    <div :class="$style.root">
+        <p
+            class="text-h5"
+            role="status"
+        >
+            {{ $t('preview_loading') }}
+        </p>
+        <VPrismicPreviewResolver v-if="isReady" />
     </div>
 </template>
 
-<!-- <style></style> -->
+<style lang="scss" module>
+.root {
+    display: grid;
+    min-height: 50svh;
+    place-items: center;
+}
+</style>

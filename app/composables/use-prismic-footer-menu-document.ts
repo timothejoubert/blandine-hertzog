@@ -1,16 +1,11 @@
-import type { MenuDocument } from '~~/prismicio-types'
-
-const DATA_KEY = 'footer-menu-document'
 export async function usePrismicFooterMenuDocument() {
-    const cachedData = useNuxtData<MenuDocument>(DATA_KEY)
+    const { client } = usePrismicRequest()
 
-    const { data } = cachedData.data.value
-        ? cachedData
-        : await useAsyncData(DATA_KEY, async () => {
-            const prismicClient = usePrismic().client
-
-            return await prismicClient.getSingle('footer_menu')
-        })
+    const { data } = await useAsyncData('footer-menu-document', () => client.getSingle('footer_menu'), {
+        getCachedData: getCachedPayload,
+        dedupe: 'defer',
+        deep: false,
+    })
 
     return data
 }

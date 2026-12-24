@@ -7,7 +7,7 @@ interface VProjectCardProps {
 
 const props = defineProps<VProjectCardProps>()
 
-const { title, tags } = useProjectUtils(props.project)
+const { title, tags } = useProjectUtils(() => props.project)
 </script>
 
 <template>

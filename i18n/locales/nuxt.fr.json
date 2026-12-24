@@ -34,5 +34,6 @@
     "error_page.body": "Une erreur s'est produite, il semblerait que le développeur ait fait du mauvais boulot...",
     "all_projects": "Tous les projets",
     "reset": "Réinitialiser",
-    "scroll_to_top": "Défiler vers le haut"
+    "scroll_to_top": "Défiler vers le haut",
+    "preview_loading": "Chargement de l'aperçu…"
 }

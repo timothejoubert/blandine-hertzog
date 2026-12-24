@@ -6,7 +6,7 @@ import VCrossProjects from '~/components/molecules/VCrossProjects.vue'
 const { document, documentData } = await useFetchPage<ProjectPageDocument>('project_page')
 const { tags, date, image, content, client } = useProjectUtils(document)
 
-const slices = computed(() => documentData?.slices || [])
+const slices = computed(() => documentData.value.slices || [])
 </script>
 
 <template>

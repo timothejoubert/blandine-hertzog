@@ -1,15 +1,11 @@
-const DATA_KEY = 'settings-document'
-
 export async function usePrismicSettingsDocument() {
-    const prismicClient = usePrismic().client
+    const { client } = usePrismicRequest()
 
-    const { data } = await useAsyncData(DATA_KEY, () => {
-        return prismicClient.getSingle('settings')
-    }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key], 
+    const { data } = await useAsyncData('settings-document', () => client.getSingle('settings'), {
+        getCachedData: getCachedPayload,
         dedupe: 'defer',
         deep: false,
     })
 
-    return data.value
+    return data
 }

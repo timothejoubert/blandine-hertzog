@@ -25,9 +25,7 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
 
     const internalRouteType = type || findLocalizedPrismicRouteType(route.name?.toString(), routesNameSeparator)
 
-    const { isPreview } = usePrismicPreviewRoute()
-    
-    if (!internalRouteType && !isPreview.value) {
+    if (!internalRouteType) {
         throw createError({ message: 'can\'t interpret route name during page fetch', status: 500 })
     }
 
@@ -53,15 +51,19 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
 
     usePrismicHead(document.value)
     usePrismicSeoMeta(document.value)
-    usePrismicSchemaOrg(document.value, settings?.data)
+    usePrismicSchemaOrg(document.value, settings.value?.data)
 
     useHead({
         title: document.value.data?.meta_title || `${document.value?.data?.title} | ${config.public.site.name}`,
     })
 
-    return { 
-        document: document.value as T, 
-        documentData: document.value.data as T['data'],  
-        error 
+    // Follows a refresh (Prismic preview), and keeps the page on screen when its data is cleared or fails to reload
+    const loadedDocument = document.value as T
+    const pageDocument = computed(() => document.value?.data ? document.value as T : loadedDocument)
+
+    return {
+        document: pageDocument,
+        documentData: computed<T['data']>(() => pageDocument.value.data),
+        error,
     }
 }

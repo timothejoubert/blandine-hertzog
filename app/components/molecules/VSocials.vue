@@ -6,7 +6,7 @@ const props = defineProps<{
 
 const settings = await usePrismicSettingsDocument()
 const socials = computed(() => {
-    const socials = settings?.data.socials
+    const socials = settings.value?.data.socials
     return props.filter ? socials?.filter(social => social.show_in_contact_slice) : socials
 })
 </script>

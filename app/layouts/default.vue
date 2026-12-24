@@ -7,7 +7,7 @@ const isSliceSimulatorRoute = computed(() => route.name === 'slice-simulator')
 
 // useRuntimeConfig in callOnce create [nuxt] instance unavailable error
 // callOnce(async () => {
-if (!isSliceSimulatorRoute.value) await useFetchPage()
+if (!isSliceSimulatorRoute.value && route.name !== 'prismic-preview') await useFetchPage()
 // })
 
 // TODO: use composable tyo get current color theme dictionnary 

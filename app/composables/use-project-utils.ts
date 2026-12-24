@@ -4,8 +4,9 @@ import type { PossibleProjectPageDocument } from '~/types/app'
 import { isContentRelationshipField, isPrismicDocument } from '~/utils/prismic/guard'
 import type { ProjectPageDocument } from '~~/prismicio-types'
 
-export function useProjectUtils(project: PossibleProjectPageDocument | undefined | null) {
+export function useProjectUtils(source: MaybeRefOrGetter<PossibleProjectPageDocument | undefined | null>) {
     const projectFilled = computed(() => {
+        const project = toValue(source)
         if (isContentRelationshipField(project)) return project as FilledContentRelationshipField<'project_page', string, ProjectPageDocument['data']>
         else if (isPrismicDocument(project)) return project // as ProjectPageDocument
 

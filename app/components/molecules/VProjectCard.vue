@@ -9,7 +9,7 @@ interface VProjectCardProps {
 }
 
 const props = defineProps<VProjectCardProps>()
-const { image, title, client } = useProjectUtils(props.project)
+const { image, title, client } = useProjectUtils(() => props.project)
 
 
 const isFullwidth = computed(() => props.size === 'fullwidth')

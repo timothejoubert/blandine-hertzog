@@ -26,20 +26,7 @@ Use Prismic webhook for rebuild the app each time Prismic data is updated. [Pris
 
 
 ### Preview
-Not
-* Setup preview in prismic setting BO (add name, domain and path to the preview in prismic settings)
-* Add the cdn link in header script and the preview path url in nuxt.config.js
-```
-script: [
-    {
-        src: `https://static.cdn.prismic.io/prismic.js?new=true&repo=${process.env.PRISMIC_REPOSITORY_NAME}`,
-        defer: true,
-    },
-],
-prismic: {
-    preview: process.env.PREVIEW_PATH
-}
-```
+Works on the Netlify preprod only. In the Prismic settings, the preview must point to the preprod domain with the path `/prismic-preview`.
 
 ### Redirection
 * Create netlify.toml file in static folder with specific rules [Netlify tuto](https://docs.netlify.com/routing/redirects/)
