@@ -14,7 +14,7 @@ const appCopyright = computed(() => {
 const developerCopyright = computed(() => {
     return {
         label: 'T. Joubert',
-        url: 'https://timothejoubert.com',
+        url: 'https://timothejoubert.netlify.app/',
     }
 })
 
