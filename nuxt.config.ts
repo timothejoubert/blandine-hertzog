@@ -79,7 +79,13 @@ export default defineNuxtConfig({
         isDev ? undefined : 'pages/_stories/**',
         'assets/backup/**',
     ],
+    site: {
+        trailingSlash: true, // the server redirects to the URL with a slash
+    },
     experimental: {
+        defaults: {
+            nuxtLink: { trailingSlash: 'append' },
+        },
         payloadExtraction: false, // Page prerendering don't need payload to keep data persistant between SSR and client
         asyncContext: true,
         appManifest: false, // We don't need client route rules for now, and Nuxt makes an extra request to get them.

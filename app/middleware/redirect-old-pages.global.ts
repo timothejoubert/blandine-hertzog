@@ -4,11 +4,11 @@
 const redirectList = [
     {
         from: ['/portfolio/index.html', '/portfolio'],
-        to: '/projets',
+        to: '/projets/',
     },
     {
         from: ['/timeline-cv/index.html', '/timeline-cv'],
-        to: '/a-propos',
+        to: '/a-propos/',
     }
 ]
 
@@ -57,7 +57,7 @@ const projectList = [
 
 export default defineNuxtRouteMiddleware((to) => {
     if(projectList.includes(to.path)) {
-        return '/projets'
+        return '/projets/'
     }
 
     const oldPage = redirectList.find(redirect => redirect.from.includes(to.path))

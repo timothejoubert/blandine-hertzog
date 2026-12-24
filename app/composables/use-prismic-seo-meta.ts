@@ -1,4 +1,6 @@
 import { joinURL } from 'ufo'
+import { getShareImage } from '~/utils/image/share-image'
+import { getPageUrl } from '~/utils/url'
 import { getText } from '~/utils/prismic/prismic-rich-field'
 import type { ReachableDocument } from '~/types/api'
 import type { DefaultPageDocumentData } from '~~/prismicio-types'
@@ -15,34 +17,28 @@ export function usePrismicSeoMeta(document: ReachableDocument) {
     const apiImgUrl = document.data?.meta_image?.url || documentImage?.url
 
     const generateImg = useImage()
-    const image = apiImgUrl
-        ? generateImg(
-            apiImgUrl,
-            {
-                fit: 'crop',
-                width: 1200,
-                height: 700,
-            },
-            {
-                provider: 'imgix',
-            },
-        )
+    const imageSize = { width: 1200, height: apiImgUrl ? 630 : 700 } // public/share.jpg is 1200x700
+    const shareImage = apiImgUrl ? getShareImage(apiImgUrl, imageSize) : undefined
+    const image = shareImage
+        ? generateImg(shareImage.src, shareImage.modifiers, { provider: 'imgix' })
         : joinURL(siteUrl, '/share.jpg')
 
     const { path } = useRoute()
 
     useSeoMeta({
         ogSiteName: siteName,
+        ogType: 'website',
+        ogLocale: 'fr_FR',
         ogTitle: title,
         description,
         ogDescription: description,
         twitterDescription: description,
-        twitterCard: 'summary',
+        twitterCard: 'summary_large_image',
         twitterTitle: title,
         ogImage: image,
-        ogImageWidth: '1200',
-        ogImageHeight: '700',
+        ogImageWidth: imageSize.width,
+        ogImageHeight: imageSize.height,
         twitterImage: image,
-        ogUrl: joinURL(siteUrl, document.url || path),
+        ogUrl: getPageUrl(siteUrl, document.url || path),
     })
 }

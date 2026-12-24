@@ -1,6 +1,6 @@
-import { joinURL } from 'ufo'
 import type { Link, Script } from '@unhead/vue'
 import { getFormattedLocale } from '~/composables/use-locale'
+import { getPageUrl } from '~/utils/url'
 import { I18N_DEFAULT_LOCALE } from '~/constants/i18n'
 import type { ReachableDocument } from '~/types/api'
 
@@ -16,7 +16,7 @@ export function usePrismicHead(webResponse?: ReachableDocument) {
     const link: Link[] = [
         {
             rel: 'canonical',
-            href: joinURL(siteUrl, webResponse?.url || route.path),
+            href: getPageUrl(siteUrl, webResponse?.url || route.path),
         },
     ]
 
@@ -36,7 +36,7 @@ export function usePrismicHead(webResponse?: ReachableDocument) {
             key: `alternate-${alternateLink.lang}`,
             rel: 'alternate',
             hreflang: alternateLink.lang,
-            href: joinURL(siteUrl, locale, route.path),
+            href: getPageUrl(siteUrl, locale, route.path),
         })
     })
 
