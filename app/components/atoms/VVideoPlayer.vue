@@ -92,9 +92,15 @@ export default defineComponent({
                     return {
                         src: file.relativePath,
                         type: file.mimeType,
+                        media: file.media,
                     }
                 })
-            return [{ src: src.value, type: props.mimeType || 'video/mp4' }, ...altSources]
+            // The browser plays the first source that matches: the ones limited to a screen size go first
+            return [
+                ...altSources.filter(source => source.media),
+                { src: src.value, type: props.mimeType || 'video/mp4', media: undefined },
+                ...altSources.filter(source => !source.media),
+            ]
         })
 
         // STYLE
@@ -146,6 +152,7 @@ export default defineComponent({
                 :key="source.src"
                 :src="source.src"
                 :type="source.type"
+                :media="source.media"
             >
         </template>
     </video>

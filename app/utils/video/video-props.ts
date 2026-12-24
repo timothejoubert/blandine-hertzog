@@ -13,7 +13,7 @@ export const videoAttributes = {
 export const videoSrc = {
     src: { type: String },
     mimeType: { type: String },
-    altSources: { type: Array as PropType<{ relativePath: string, mimeType: string }[]> },
+    altSources: { type: Array as PropType<{ relativePath: string, mimeType: string, media?: string }[]> },
 }
 
 export const videoProps = {

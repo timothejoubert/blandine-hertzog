@@ -29,11 +29,17 @@ function onVideoClicked(_event: MouseEvent) {
     isPaused.value = videoEl.value.paused
 }
 
+const MOBILE_MEDIA = '(max-width: 767px)'
+
 const showrealVideo = {
     // AV1 is half the weight, the H.264 file is for the browsers that can't decode it
     src: "/showreel-av1.mp4",
     mimeType: 'video/mp4; codecs="av01.0.08M.08, mp4a.40.2"',
-    altSources: [{ relativePath: '/showreel.mp4', mimeType: 'video/mp4' }],
+    altSources: [
+        { relativePath: '/showreel-720-av1.mp4', mimeType: 'video/mp4; codecs="av01.0.05M.08, mp4a.40.2"', media: MOBILE_MEDIA },
+        { relativePath: '/showreel-720.mp4', mimeType: 'video/mp4', media: MOBILE_MEDIA },
+        { relativePath: '/showreel.mp4', mimeType: 'video/mp4' },
+    ],
     width: "1376",
     height: "627",
 }
