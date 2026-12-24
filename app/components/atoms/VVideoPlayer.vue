@@ -33,6 +33,7 @@ export default defineComponent({
                 loop: loop.value || undefined,
                 autoplay: autoplay.value || undefined,
                 controls: controls.value ? true : undefined,
+                poster: props.poster,
             }
         })
 
@@ -135,6 +136,8 @@ export default defineComponent({
         v-if="isEmbed"
         :style="playerStyle"
         :class="[$style['iframe'], !controls && $style['iframe-wrapper--no-controls']]"
+        :title="$t('video_player')"
+        loading="lazy"
         :src="src"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"

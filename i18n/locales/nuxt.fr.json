@@ -6,6 +6,7 @@
     "email.copied__success": "Email copié dans le presse papier",
     "code_by": "Codé par",
     "play_video": "Lancer la vidéo",
+    "video_player": "Lecteur vidéo",
     "pause_video": "Mettre en pause la vidéo",
     "switch_theme_to": "Basculer vers le theme {theme}",
     "filters": "Filtres",

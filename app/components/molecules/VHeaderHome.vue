@@ -49,9 +49,14 @@ const showrealVideo = {
         { relativePath: '/showreel-720.mp4', mimeType: 'video/mp4', media: MOBILE_MEDIA },
         { relativePath: '/showreel.mp4', mimeType: 'video/mp4' },
     ],
+    poster: '/showreel-poster.webp', // not the first frame, which is a plain dark background
     width: "1376",
     height: "627",
 }
+
+useHead({
+    link: [{ rel: 'preload', as: 'image', href: showrealVideo.poster, fetchpriority: 'high' }],
+})
 
 const isFullScreen = ref(false)
 useEventListener(videoEl, 'fullscreenchange', () => {

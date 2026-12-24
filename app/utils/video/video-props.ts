@@ -8,6 +8,7 @@ export const videoAttributes = {
     playsinline: { type: Boolean, default: true },
     loop: { type: Boolean, default: undefined },
     muted: { type: Boolean, default: undefined },
+    poster: String,
 }
 
 export const videoSrc = {
