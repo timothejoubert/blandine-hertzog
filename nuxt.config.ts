@@ -1,10 +1,12 @@
 import svgLoader from 'vite-svg-loader'
+import { withTrailingSlash } from 'ufo'
 import type { Route } from '@prismicio/client'
 import { repositoryName } from './prismic.config.json'
 import { version } from './package.json'
 import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from './app/constants/i18n'
 import { prismicDocumentRoutes } from './app/constants/prismic-page'
 import { PREVIEW_PATH } from './app/constants/prismic-preview'
+import { getPrismicSitemapUrls } from './shared/prismic-sitemap-urls'
 
 const isProd = process.env.NUXT_PUBLIC_SITE_ENV === 'production'
 
@@ -247,7 +249,15 @@ export default defineNuxtConfig({
     },
     // https://www.nuxtseo.com/sitemap/getting-started/installation
     sitemap: {
-        sources: ['/api/sitemap'],
-        exclude: ['/slice-simulator', PREVIEW_PATH, '/404', '/200'],
+        urls: () => getPrismicSitemapUrls(repositoryName),
+        exclude: ['/slice-simulator', `${PREVIEW_PATH}/**`, '/404', '/200'],
+    },
+    hooks: {
+        // The crawler only follows links: a document linked from no page is still reachable by its URL
+        'nitro:config': async (nitroConfig) => {
+            const urls = await getPrismicSitemapUrls(repositoryName)
+            nitroConfig.prerender ??= {}
+            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...urls.map(url => withTrailingSlash(url))]
+        },
     },
 })
