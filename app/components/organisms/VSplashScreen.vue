@@ -24,7 +24,19 @@ useServerHead({
 })
 
 
-const scrollToTop = () => (window.scrollTo({ top: 0 }))
+// Shown once per session. The page is prerendered with the splash screen: this script hides it before the first paint
+const SEEN_KEY = 'splash-screen-seen'
+const SEEN_ATTRIBUTE = 'data-splash-screen-seen'
+useServerHead({
+    script: [{
+        innerHTML: `try{if(sessionStorage.getItem('${SEEN_KEY}'))document.documentElement.setAttribute('${SEEN_ATTRIBUTE}','')}catch{}`,
+    }],
+})
+const isSkipped = ref(false)
+
+const scrollToTop = () => {
+    if (!isSkipped.value) window.scrollTo({ top: 0 })
+}
 
 function onAfterLeave() {
     state.value = 'done'
@@ -44,7 +56,7 @@ const { pause, resume } = useIntervalFn(
             vTitleTranslate.value?.slideTop?.()
         }
     }, 
-    1000
+    400 // three steps and the leave transition: the page shows after about 2 seconds
 )
 
 const rootStyle = computed(() => {
@@ -56,6 +68,20 @@ const rootStyle = computed(() => {
 })
 
 onMounted(() => {
+    if (document.documentElement.hasAttribute(SEEN_ATTRIBUTE)) {
+        pause()
+        isSkipped.value = true
+        state.value = 'done'
+        return
+    }
+
+    try {
+        sessionStorage.setItem(SEEN_KEY, '1')
+    }
+    catch {
+        // Storage is blocked: the splash screen shows on every page load
+    }
+
     window.scrollTo({ top: 0 })
     state.value = 'enter'
     resume()
@@ -65,6 +91,7 @@ onMounted(() => {
 <template>
     <Transition
         :name="$style.root"
+        :css="!isSkipped"
         @after-leave="onAfterLeave"
         @leave="scrollToTop"
     >
@@ -94,7 +121,7 @@ onMounted(() => {
 </template>
 
  <style lang="scss">
- body.splash-screen-displayed {
+ html:not([data-splash-screen-seen]) body.splash-screen-displayed {
      overflow: hidden;
      max-height: 100vh;
  }
@@ -123,6 +150,10 @@ onMounted(() => {
     justify-content: center;
     background-color: var(--theme-color-background);
     inset: 0;
+
+    :global(html[data-splash-screen-seen]) & {
+        display: none;
+    }
 }
 
 .logo {
