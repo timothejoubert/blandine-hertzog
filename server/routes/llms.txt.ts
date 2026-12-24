@@ -1,4 +1,4 @@
-import { createClient, filter, type Route } from '@prismicio/client'
+import { createClient, type Route } from '@prismicio/client'
 import { prismicDocumentRoutes } from '../../app/constants/prismic-page'
 import { getPageUrl } from '../../app/utils/url'
 import { repositoryName } from '../../prismic.config.json'
@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
         client.getSingle('archive_page'),
         client.getAllByType('default_page'),
         client.getAllByType('project_page', {
-            filters: [filter.at('my.project_page.archived', false)],
             orderings: { field: 'my.project_page.creation_date', direction: 'desc' },
         }),
     ])
@@ -25,6 +24,20 @@ export default defineEventHandler(async (event) => {
         return `- [${data.title}](${getPageUrl(site.url, url || '')})${description ? `: ${description}` : ''}`
     }
 
+    const toProjectLink = (project: typeof projects[number]) => {
+        const { agencies, creation_date } = project.data
+        const facts = [
+            creation_date?.slice(0, 4),
+            project.tags.join(', '),
+            agencies.flatMap(({ name }) => name ? [`agence ${name}`] : []).join(', '),
+        ].filter(fact => !!fact)
+
+        return `${toLink(project)}${facts.length ? ` (${facts.join(' ; ')})` : ''}`
+    }
+
+    const { owner_description, owner_skills } = settings.data
+    const skills = owner_skills.flatMap(({ name }) => name ? [name] : [])
+
     setResponseHeader(event, 'content-type', 'text/plain; charset=utf-8')
 
     return [
@@ -32,13 +45,19 @@ export default defineEventHandler(async (event) => {
         '',
         `> ${home.data.meta_description || listing.data.meta_description}`,
         '',
+        ...(owner_description ? [owner_description, ''] : []),
+        ...(skills.length ? [`Compétences : ${skills.join(', ')}`, ''] : []),
         '## Pages',
         '',
         ...[home, listing, ...pages, archive].map(toLink),
         '',
         '## Projets',
         '',
-        ...projects.map(toLink),
+        ...projects.filter(({ data }) => !data.archived).map(toProjectLink),
+        '',
+        '## Projets archivés',
+        '',
+        ...projects.filter(({ data }) => data.archived).map(toProjectLink),
         '',
         '## Contact',
         '',
