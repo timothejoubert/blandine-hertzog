@@ -62,7 +62,7 @@ const renderedProjects = computed(() => {
             :media="documentData.image"
             :class="$style.header"
         /> 
-        <main>
+        <div>
             <VProjectTagFilter
                 v-model="activeTags"
                 :default-input="DEFAULT_TAG_INPUT"
@@ -88,7 +88,7 @@ const renderedProjects = computed(() => {
             >
                 {{ $t('no_result') }}
             </div>
-        </main>
+        </div>
         <LazySliceZone
             v-if="documentData.slices?.length"
             :slices="documentData.slices"

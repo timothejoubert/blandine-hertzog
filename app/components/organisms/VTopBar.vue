@@ -7,8 +7,8 @@ const links = computed(() => menu.value?.data.links)
 </script>
 
 <template>
-    <div
-        
+    <header
+        role="banner"
         :class="[$style.root, isOpen && $style['root--is-open']]"
         class="grid"
     >
@@ -33,7 +33,7 @@ const links = computed(() => menu.value?.data.links)
             </nav>
             <VSocials :class="$style.socials" />
         </div>
-    </div>
+    </header>
 </template>
 
 <style lang="scss" module>

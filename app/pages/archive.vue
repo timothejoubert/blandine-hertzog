@@ -66,7 +66,7 @@ const onmouseleave = (event: MouseEvent) => {
             :media="documentData.image"
             :class="$style.header"
         /> 
-        <main
+        <div
             :id="document?.id"
             :class="$style.main"
         >
@@ -110,7 +110,7 @@ const onmouseleave = (event: MouseEvent) => {
                 :slices="documentData.slices"
                 :components="components"
             />
-        </main>
+        </div>
     </div>
 </template>
 

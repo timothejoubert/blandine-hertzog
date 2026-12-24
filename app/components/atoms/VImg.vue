@@ -137,7 +137,7 @@ export default defineComponent({
                 ref: root,
                 width: width.value,
                 height: height.value,
-                alt: props.alt,
+                alt: props.alt ?? '', // without alt, screen readers read the file name
                 loading: props.loading,
                 crossorigin: props.crossorigin,
                 decoding: props.decoding,

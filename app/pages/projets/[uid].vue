@@ -75,12 +75,11 @@ const slices = computed(() => documentData?.slices || [])
             class="text-h5 grid-container"
             :class="$style['intro-text']"
         />
-        <main v-if="slices?.length">
-            <LazySliceZone
-                :slices="slices"
-                :components="components"
-            />
-        </main>
+        <LazySliceZone
+            v-if="slices?.length"
+            :slices="slices"
+            :components="components"
+        />
         <VCrossProjects :current-project-document="document" />
     </div>
 </template>

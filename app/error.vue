@@ -50,22 +50,24 @@ useHead({
 <template>
     <div :class="$style.root">
         <VTopBar />
-        <VHeader
-            :title="title"
-            :content="message"
-            :class="$style.header"
-        />
-        <main
-            class="grid-container"
-            :class="$style.main"
-        >
-            <VCta
-                :to="homeUrl"
-                :label="$t('back_home')"
-                :class="$style.cta"
-                icon-name="auto"
+        <main>
+            <VHeader
+                :title="title"
+                :content="message"
+                :class="$style.header"
             />
-            <VCommonSlices />
+            <div
+                class="grid-container"
+                :class="$style.main"
+            >
+                <VCta
+                    :to="homeUrl"
+                    :label="$t('back_home')"
+                    :class="$style.cta"
+                    icon-name="auto"
+                />
+                <VCommonSlices />
+            </div>
         </main>
         <VFooter />
     </div>

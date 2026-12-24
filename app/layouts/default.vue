@@ -27,16 +27,51 @@ const state = useSplashScreenState()
             <VToast />
         </ClientOnly>
 
+        <a
+            :href="`#${elementId.PAGE_CONTENT}`"
+            :class="$style['skip-link']"
+        >{{ $t('go_to_main_content') }}</a>
         <LazyVSplashScreen v-if="state !== 'disabled'" />
         <VTopBar />
     </template>
 
-    <NuxtPage :id="elementId?.PAGE_CONTENT" />
-    <VCommonSlices />
-    
+    <main
+        :id="elementId.PAGE_CONTENT"
+        :class="$style.main"
+        tabindex="-1"
+    >
+        <NuxtPage />
+        <VCommonSlices />
+    </main>
+
     <LazyVFooter
         v-if="!isSliceSimulatorRoute"
         id="footer"
         data-nosnippet
     />
 </template>
+
+<style lang="scss" module>
+.main:focus-visible {
+    outline: none; // focused by the skip link only
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 102;
+    top: rem(12);
+    left: var(--gutter);
+    padding: rem(8) rem(16);
+    background-color: var(--theme-color-primary);
+    color: var(--theme-color-on-primary);
+
+    &:not(:focus) {
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+</style>

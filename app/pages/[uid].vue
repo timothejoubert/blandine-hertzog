@@ -12,11 +12,10 @@ const { document, documentData } = await useFetchPage<DefaultPageDocument>('defa
             :content="documentData.content"
             :media="documentData.image"
         /> 
-        <main v-if="documentData.slices?.length">
-            <LazySliceZone
-                :slices="documentData.slices"
-                :components="components"
-            />
-        </main>
+        <LazySliceZone
+            v-if="documentData.slices?.length"
+            :slices="documentData.slices"
+            :components="components"
+        />
     </div>
 </template>

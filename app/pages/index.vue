@@ -14,11 +14,10 @@ const { documentData } = await useFetchPage<HomePageDocument>('home_page')
             :embed-field="documentData.media[0]?.video_embed"
             :image-field="documentData.media[0]?.image"
         />
-        <main v-if="documentData.slices?.length">
-            <LazySliceZone
-                :slices="documentData.slices"
-                :components="components"
-            />
-        </main>
+        <LazySliceZone
+            v-if="documentData.slices?.length"
+            :slices="documentData.slices"
+            :components="components"
+        />
     </div>
 </template>
