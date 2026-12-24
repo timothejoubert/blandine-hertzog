@@ -2,13 +2,80 @@
   "format": "custom",
   "id": "settings",
   "json": {
-    "Main": {
+    "Site": {
       "site_name": {
         "config": {
-          "label": "Site name",
+          "label": "Nom du site",
           "placeholder": "Mon site"
         },
         "type": "Text"
+      },
+      "site_description": {
+        "config": {
+          "label": "Description du site",
+          "placeholder": "Une phrase, transmise à Google"
+        },
+        "type": "Text"
+      },
+      "slices": {
+        "config": {
+          "choices": {
+            "contact_slice": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      }
+    },
+    "Identité": {
+      "owner_description": {
+        "config": {
+          "label": "Présentation",
+          "placeholder": "Une phrase : métier, spécialités, ville"
+        },
+        "type": "Text"
+      },
+      "owner_image": {
+        "config": {
+          "label": "Portrait",
+          "placeholder": "Transmis à Google, pas affiché sur le site"
+        },
+        "type": "Image"
+      },
+      "owner_job_title": {
+        "config": {
+          "label": "Métier"
+        },
+        "type": "Text"
+      },
+      "owner_city": {
+        "config": {
+          "label": "Ville"
+        },
+        "type": "Text"
+      },
+      "owner_country": {
+        "config": {
+          "label": "Pays",
+          "placeholder": "Code à deux lettres. Ex. FR"
+        },
+        "type": "Text"
+      },
+      "owner_skills": {
+        "config": {
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Compétence"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Compétences"
+        },
+        "type": "Group"
       },
       "email": {
         "config": {
@@ -22,21 +89,21 @@
           "fields": {
             "label": {
               "config": {
-                "label": "Label",
+                "label": "Nom",
                 "placeholder": ""
               },
               "type": "Text"
             },
             "external_url": {
               "config": {
-                "label": "External url",
-                "placeholder": ""
+                "label": "Adresse du profil",
+                "placeholder": "https://…"
               },
               "type": "Text"
             },
             "icon": {
               "config": {
-                "label": "Icon",
+                "label": "Icône",
                 "options": [
                   "instagram",
                   "facebook",
@@ -54,32 +121,53 @@
             "show_in_contact_slice": {
               "config": {
                 "default_value": false,
-                "label": "Show in contact slice",
+                "label": "Afficher dans la section Contact",
                 "placeholder_false": "false",
                 "placeholder_true": "true"
               },
               "type": "Boolean"
             }
           },
-          "label": "Socials",
+          "label": "Réseaux",
           "repeat": true
         },
         "type": "Group"
-      },
-      "slices": {
+      }
+    },
+    "Crédit du site": {
+      "creators": {
         "config": {
-          "choices": {
-            "contact_slice": {
-              "type": "SharedSlice"
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Nom",
+                "placeholder": "Une ligne par personne"
+              },
+              "type": "Text"
+            },
+            "job_title": {
+              "config": {
+                "label": "Métier",
+                "placeholder": "Ex. Développement"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Site",
+                "select": "web"
+              },
+              "type": "Link"
             }
-          }
+          },
+          "label": "Créateurs du site"
         },
-        "fieldset": "Slice Zone",
-        "type": "Slices"
+        "type": "Group"
       }
     }
   },
-  "label": "settings",
+  "label": "Réglages du site",
   "repeatable": false,
   "status": true
 }

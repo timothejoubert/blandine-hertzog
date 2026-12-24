@@ -2,16 +2,17 @@
   "format": "page",
   "id": "project_page",
   "json": {
-    "Main": {
+    "Contenu": {
       "uid": {
         "config": {
-          "label": "Slug"
+          "label": "Adresse de la page",
+          "placeholder": "Ne plus la changer une fois en ligne"
         },
         "type": "UID"
       },
       "title": {
         "config": {
-          "label": "Title",
+          "label": "Titre",
           "placeholder": ""
         },
         "type": "Text"
@@ -19,7 +20,7 @@
       "content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Content",
+          "label": "Description",
           "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
           "placeholder": ""
         },
@@ -28,49 +29,10 @@
       "image": {
         "config": {
           "constraint": {},
-          "label": "Image",
+          "label": "Image principale",
           "thumbnails": []
         },
         "type": "Image"
-      },
-      "client": {
-        "config": {
-          "label": "Client",
-          "placeholder": ""
-        },
-        "type": "Text"
-      },
-      "archived": {
-        "config": {
-          "default_value": true,
-          "label": "Archived",
-          "placeholder_false": "false",
-          "placeholder_true": "true"
-        },
-        "type": "Boolean"
-      },
-      "order_date": {
-        "config": {
-          "label": "Order date",
-          "placeholder": "Date utilisée pour l'ordre d'affichage "
-        },
-        "type": "Date"
-      },
-      "creation_date": {
-        "config": {
-          "label": "Creation date",
-          "placeholder": ""
-        },
-        "type": "Date"
-      },
-      "credits": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Credits",
-          "multi": "paragraph,strong,em,hyperlink",
-          "placeholder": ""
-        },
-        "type": "StructuredText"
       },
       "link": {
         "config": {
@@ -94,7 +56,7 @@
               "type": "Link"
             }
           },
-          "label": "link",
+          "label": "Lien",
           "repeat": false
         },
         "type": "Group"
@@ -117,18 +79,18 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "SEO": {
       "meta_title": {
         "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
+          "label": "Titre Google",
+          "placeholder": "Affiché dans Google et l'onglet. 45 caractères max"
         },
         "type": "Text"
       },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
@@ -138,14 +100,88 @@
             "height": 1260,
             "width": 2400
           },
-          "label": "Meta Image",
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image de la page",
           "thumbnails": []
         },
         "type": "Image"
       }
+    },
+    "Fiche technique": {
+      "creation_date": {
+        "config": {
+          "label": "Date de réalisation",
+          "placeholder": ""
+        },
+        "type": "Date"
+      },
+      "client": {
+        "config": {
+          "label": "Client",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "agencies": {
+        "config": {
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Nom",
+                "placeholder": "Une ligne par agence"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Site de l'agence",
+                "select": "web"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Agences"
+        },
+        "type": "Group"
+      },
+      "location": {
+        "config": {
+          "label": "Lieu",
+          "placeholder": "Où le projet a été montré ou installé"
+        },
+        "type": "Text"
+      },
+      "credits": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Autres crédits",
+          "multi": "paragraph,strong,em,hyperlink",
+          "placeholder": ""
+        },
+        "type": "StructuredText"
+      }
+    },
+    "Publication": {
+      "order_date": {
+        "config": {
+          "label": "Date de publication",
+          "placeholder": "Classe les projets, du plus récent au plus ancien"
+        },
+        "type": "Date"
+      },
+      "archived": {
+        "config": {
+          "default_value": true,
+          "label": "Archivé",
+          "placeholder_false": "false",
+          "placeholder_true": "true"
+        },
+        "type": "Boolean"
+      }
     }
   },
-  "label": "Project page",
+  "label": "Projet",
   "repeatable": true,
   "status": true
 }
