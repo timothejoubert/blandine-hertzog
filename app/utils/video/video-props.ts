@@ -10,15 +10,10 @@ export const videoAttributes = {
     muted: { type: Boolean, default: undefined },
 }
 
-export const videoFile = {
-    relativePath: { type: String },
-    mimeType: { type: String },
-}
-
 export const videoSrc = {
     src: { type: String },
     mimeType: { type: String },
-    altSources: { type: Array as PropType<(typeof videoFile)[]> },
+    altSources: { type: Array as PropType<{ relativePath: string, mimeType: string }[]> },
 }
 
 export const videoProps = {

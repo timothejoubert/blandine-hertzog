@@ -90,8 +90,8 @@ export default defineComponent({
                 .filter(file => !!file.relativePath && !!file.mimeType)
                 .map((file) => {
                     return {
-                        src: file.relativePath as unknown as string,
-                        type: file.mimeType as unknown as string,
+                        src: file.relativePath,
+                        type: file.mimeType,
                     }
                 })
             return [{ src: src.value, type: props.mimeType || 'video/mp4' }, ...altSources]

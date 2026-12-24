@@ -3,7 +3,6 @@ import type { ImageField, EmbedField } from "@prismicio/client";
 
 
 import { getHtmlElement, type TemplateElement } from '~/utils/ref/get-html-element'
-import type { StaticMedia } from '~/composables/use-prismic-media'
 
 defineProps<{
   title: string | null
@@ -30,11 +29,13 @@ function onVideoClicked(_event: MouseEvent) {
     isPaused.value = videoEl.value.paused
 }
 
-const showrealVideo: StaticMedia = {
-    src: "/showreel.mp4",
+const showrealVideo = {
+    // AV1 is half the weight, the H.264 file is for the browsers that can't decode it
+    src: "/showreel-av1.mp4",
+    mimeType: 'video/mp4; codecs="av01.0.08M.08, mp4a.40.2"',
+    altSources: [{ relativePath: '/showreel.mp4', mimeType: 'video/mp4' }],
     width: "1376",
     height: "627",
-    type: 'public_video',
 }
 
 const isFullScreen = ref(false)
