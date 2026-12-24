@@ -1,9 +1,11 @@
 <script  lang="ts" setup>
 import type { ToastData } from '~/composables/use-toast'
 
+const motionPreference = usePreferredReducedMotion()
+
 function shakeToast(toast: ToastData) {
     const el = document.getElementById(toast.id)
-    if (!el) return
+    if (!el || motionPreference.value === 'reduce') return
 
     el.animate(
         [

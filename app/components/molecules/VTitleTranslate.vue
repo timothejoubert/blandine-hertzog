@@ -46,6 +46,7 @@ export default defineComponent({
         }
 
         // ANIMATIONS
+        const motionPreference = usePreferredReducedMotion()
         const animationOptions = {
             duration: 300,
             easing: ease('out-quad'),
@@ -53,7 +54,7 @@ export default defineComponent({
         } as const
 
         function slideBottom() {
-            if(!wrapper.value) return 
+            if(!wrapper.value || motionPreference.value === 'reduce') return 
 
             wrapper.value.style.translate = '0 0'
             wrapper.value.animate([
@@ -63,7 +64,7 @@ export default defineComponent({
         }
 
         function slideTop() {
-            if(!wrapper.value) return 
+            if(!wrapper.value || motionPreference.value === 'reduce') return 
 
             wrapper.value.style.translate = '0 0'
             wrapper.value.animate([

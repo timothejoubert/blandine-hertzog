@@ -48,9 +48,10 @@ function setAnimation(x: number, y: number) {
 
 const setAnimationCallBack = throttle(setAnimation, 50)
 const isLargeScreen = useMediaQuery('(min-width: 1024px)')
+const motionPreference = usePreferredReducedMotion()
 
 watchEffect(() => {
-    if(!pillElement.value || !isLargeScreen.value) return
+    if(!pillElement.value || !isLargeScreen.value || motionPreference.value === 'reduce') return
 
     const x = isOutside.value ? 0 : elementX.value - initPos.value.x
     const y = isOutside.value ? 0 : elementY.value - initPos.value.y

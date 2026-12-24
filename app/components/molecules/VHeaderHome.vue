@@ -29,6 +29,15 @@ function onVideoClicked(_event: MouseEvent) {
     isPaused.value = videoEl.value.paused
 }
 
+const motionPreference = usePreferredReducedMotion()
+onMounted(() => {
+    if (motionPreference.value !== 'reduce' || !videoEl.value) return
+
+    videoEl.value.autoplay = false
+    videoEl.value.pause()
+    isPaused.value = true
+})
+
 const MOBILE_MEDIA = '(max-width: 767px)'
 
 const showrealVideo = {

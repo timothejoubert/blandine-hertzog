@@ -5,6 +5,8 @@ import elementId from '~/constants/element-id'
 const route = useRoute()
 const isSliceSimulatorRoute = computed(() => route.name === 'slice-simulator')
 
+useRouteTitleFocus()
+
 // useRuntimeConfig in callOnce create [nuxt] instance unavailable error
 // callOnce(async () => {
 if (!isSliceSimulatorRoute.value && route.name !== 'prismic-preview') await useFetchPage()

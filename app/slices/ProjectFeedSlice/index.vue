@@ -135,8 +135,9 @@ function setProjectDate() {
 
 const projectScrollDist = ref([0,0,0])
 const { y } = useWindowScroll()
+const motionPreference = usePreferredReducedMotion()
 watch(y, () => {
-    if(!projectElData.value?.length) return 
+    if(!projectElData.value?.length || motionPreference.value === 'reduce') return 
 
     const topDist = y.value
     // console.log(topDist)

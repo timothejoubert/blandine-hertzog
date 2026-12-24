@@ -21,6 +21,23 @@ body {
     outline-offset: 2px;
 }
 
+// Focused by script after a navigation, see `useRouteTitleFocus`
+h1[tabindex='-1']:focus {
+    outline: none;
+}
+
+// Near zero rather than none: `transitionend` and `animationend` still fire
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 pre {
     white-space: pre-wrap;
 }
