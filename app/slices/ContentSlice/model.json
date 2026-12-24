@@ -1,22 +1,21 @@
 {
-  "id": "content_slice",
-  "type": "SharedSlice",
-  "name": "ContentSlice",
   "description": "ContentSlice",
+  "id": "content_slice",
+  "name": "ContentSlice",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/blandine-hertzog/shared-slices/content_slice/default/003a2e5e759f4fba9d9f7fb4eb1a82dc69103ffe.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "spacing": {
-          "type": "Select",
           "config": {
+            "default_value": "none",
             "label": "Spacing",
-            "placeholder": "",
             "options": [
               "none",
               "xs",
@@ -26,58 +25,59 @@
               "xl",
               "xxl"
             ],
-            "default_value": "none"
-          }
+            "placeholder": ""
+          },
+          "type": "Select"
         },
         "columns": {
-          "type": "Group",
           "config": {
-            "label": "columns",
-            "repeat": true,
             "fields": {
               "embed": {
-                "type": "Embed",
                 "config": {
                   "label": "Embed video",
                   "placeholder": ""
-                }
+                },
+                "type": "Embed"
               },
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {},
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "text": {
-                "type": "StructuredText",
                 "config": {
-                  "label": "Text",
-                  "placeholder": "",
                   "allowTargetBlank": true,
-                  "multi": "paragraph,strong,em,hyperlink"
-                }
+                  "label": "Text",
+                  "multi": "paragraph,strong,em,hyperlink",
+                  "placeholder": ""
+                },
+                "type": "StructuredText"
               },
               "external_url": {
-                "type": "Text",
                 "config": {
                   "label": "External_url",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "link_label": {
-                "type": "Text",
                 "config": {
                   "label": "Link label",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "columns",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

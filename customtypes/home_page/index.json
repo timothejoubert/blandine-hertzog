@@ -1,59 +1,54 @@
 {
   "format": "page",
   "id": "home_page",
-  "label": "Home page",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "title": {
-        "type": "Text",
         "config": {
           "label": "Title",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "tagline": {
-        "type": "Text",
         "config": {
           "label": "tagline",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "location": {
-        "type": "Text",
         "config": {
           "label": "location",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "media": {
-        "type": "Group",
         "config": {
-          "label": "media",
-          "repeat": false,
           "fields": {
             "image": {
-              "type": "Image",
               "config": {
-                "label": "image",
                 "constraint": {},
+                "label": "image",
                 "thumbnails": []
-              }
+              },
+              "type": "Image"
             },
             "video_embed": {
-              "type": "Embed",
               "config": {
                 "label": "video embed",
                 "placeholder": ""
-              }
+              },
+              "type": "Embed"
             }
-          }
-        }
+          },
+          "label": "media",
+          "repeat": false
+        },
+        "type": "Group"
       },
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {
             "cta_slice": {
@@ -72,7 +67,9 @@
               "type": "SharedSlice"
             }
           }
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO & Metadata": {
@@ -102,5 +99,8 @@
         "type": "Image"
       }
     }
-  }
+  },
+  "label": "Home page",
+  "repeatable": false,
+  "status": true
 }

@@ -1,22 +1,21 @@
 {
-  "id": "services_slice",
-  "type": "SharedSlice",
-  "name": "ServicesSlice",
   "description": "ServicesSlice",
+  "id": "services_slice",
+  "name": "ServicesSlice",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/blandine-hertzog/shared-slices/services_slice/default/b1be11a6a5bdef1b2597e7a47c6852fd51522e3e.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "spacing": {
-          "type": "Select",
           "config": {
+            "default_value": "none",
             "label": "Spacing",
-            "placeholder": "",
             "options": [
               "none",
               "xs",
@@ -26,71 +25,72 @@
               "xl",
               "xxl"
             ],
-            "default_value": "none"
-          }
+            "placeholder": ""
+          },
+          "type": "Select"
         },
         "title": {
-          "type": "Text",
           "config": {
             "label": "Title",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "link_label": {
-          "type": "Text",
           "config": {
             "label": "Link label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "external_url": {
-          "type": "Text",
           "config": {
             "label": "External url",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "internal_page": {
-          "type": "Link",
           "config": {
-            "label": "Internal page",
-            "select": "document",
             "customtypes": [
               "archive_page",
               "home_page",
               "default_page",
               "project_listing_page",
               "project_page"
-            ]
-          }
+            ],
+            "label": "Internal page",
+            "select": "document"
+          },
+          "type": "Link"
         },
         "services": {
-          "type": "Group",
           "config": {
-            "label": "Services",
-            "repeat": true,
             "fields": {
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "content": {
-                "type": "StructuredText",
                 "config": {
-                  "label": "Content",
-                  "placeholder": "",
                   "allowTargetBlank": false,
-                  "multi": "paragraph,strong,em,hyperlink"
-                }
+                  "label": "Content",
+                  "multi": "paragraph,strong,em,hyperlink",
+                  "placeholder": ""
+                },
+                "type": "StructuredText"
               }
-            }
-          }
+            },
+            "label": "Services",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }
