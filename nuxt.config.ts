@@ -248,7 +248,7 @@ export default defineNuxtConfig({
         'nitro:config': async (nitroConfig) => {
             const urls = await getPrismicSitemapUrls(repositoryName)
             nitroConfig.prerender ??= {}
-            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...urls.map(url => withTrailingSlash(url))]
+            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...urls.map(({ loc }) => withTrailingSlash(loc))]
         },
     },
 })
