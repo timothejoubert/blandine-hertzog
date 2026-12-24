@@ -14,10 +14,10 @@ const project = {
 
 const getNode = (graph: Record<string, unknown>[], type: string) => graph.find(node => node['@type'] === type)!
 
-async function getGraph(settings: { site_name: string } & Record<string, unknown>) {
+async function getGraph(settings: { site_name: string } & Record<string, unknown>, page = project) {
     await mountSuspended(defineComponent({
         setup() {
-            usePrismicSchemaOrg(project, settings as SettingsDocument['data'])
+            usePrismicSchemaOrg(page, settings as SettingsDocument['data'])
             return () => h('div')
         },
     }))
@@ -55,6 +55,13 @@ describe('usePrismicSchemaOrg', () => {
             producer: [{ '@type': 'Organization', 'name': 'Studio' }],
             locationCreated: { name: 'Lyon' },
         })
+    })
+
+    it('declares the about page as the profile of the identity', async () => {
+        const about = { type: 'default_page', uid: 'a-propos', url: '/a-propos', data: { title: 'À propos' } } as unknown as ReachableDocument
+        const graph = await getGraph({ site_name: 'Profil', socials: [] }, about)
+
+        expect(getNode(graph, 'ProfilePage').mainEntity).toEqual({ '@id': getNode(graph, 'Person')['@id'] })
     })
 
     it('leaves out the fields a settings document published before them does not have', async () => {

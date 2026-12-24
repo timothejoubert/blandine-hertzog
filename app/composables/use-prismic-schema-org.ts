@@ -1,4 +1,4 @@
-import { isFilled, type LinkField } from '@prismicio/client'
+import { asDate, isFilled, type LinkField } from '@prismicio/client'
 import { getPageUrl } from '~/utils/url'
 import type { ReachableDocument } from '~/types/api'
 import type { ProjectPageDocument, SettingsDocument } from '~~/prismicio-types'
@@ -18,7 +18,7 @@ function useJsonLd(key: string, graph: SchemaOrgNode[]) {
 
 function getWebPageType(document: ReachableDocument) {
     if (document.type === 'project_listing_page' || document.type === 'archive_page') return 'CollectionPage'
-    if (document.uid === 'a-propos') return 'AboutPage'
+    if (document.uid === 'a-propos') return 'ProfilePage' // the only page type Google shows as a rich result
     if (document.uid === 'contact') return 'ContactPage'
     return 'WebPage'
 }
@@ -43,6 +43,11 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
     const identity = { '@id': `${homeUrl}#identity` }
     const description = document.data.meta_description || undefined
     const name = settings?.site_name || site.name
+
+    const webPageType = getWebPageType(document)
+    let mainEntity: SchemaOrgNode | undefined
+    if (document.type === 'project_page') mainEntity = { '@id': `${pageUrl}#project` }
+    else if (webPageType === 'ProfilePage') mainEntity = identity
 
     const graph: SchemaOrgNode[] = [
         {
@@ -86,17 +91,17 @@ export function usePrismicSchemaOrg(document: ReachableDocument, settings?: Sett
             }),
         },
         {
-            '@type': getWebPageType(document),
+            '@type': webPageType,
             '@id': `${pageUrl}#webpage`,
             'url': pageUrl,
             'name': document.data.meta_title || document.data.title || name,
             description,
             'inLanguage': 'fr',
-            'datePublished': document.first_publication_date,
-            'dateModified': document.last_publication_date,
+            'datePublished': asDate(document.first_publication_date)?.toISOString(),
+            'dateModified': asDate(document.last_publication_date)?.toISOString(),
             'isPartOf': { '@id': `${homeUrl}#website` },
             'about': document.type === 'home_page' ? identity : undefined,
-            'mainEntity': document.type === 'project_page' ? { '@id': `${pageUrl}#project` } : undefined,
+            mainEntity,
         },
     ]
 
