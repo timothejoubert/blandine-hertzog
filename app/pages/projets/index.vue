@@ -36,6 +36,7 @@ watch(queryValues, (values) => {
 
 // Project
 const projects = await usePrismicMainProjects()
+useProjectListSchemaOrg(projects.value)
 const isPending = computed(() => !!projects.value.length && projects.value.every(p => !p))
 
 const renderedProjects = computed(() => {

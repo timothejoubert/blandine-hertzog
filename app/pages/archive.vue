@@ -6,6 +6,7 @@ import { components } from '~/slices'
 const { document, documentData } = await useFetchPage<ArchivePageDocument>('archive_page')
 
 const projects = await usePrismicArchivedProjects()
+useProjectListSchemaOrg(projects.value)
 
 const projectGroups = computed(() => {
     const groups = projects.value.reduce((yearGroup, project) => {

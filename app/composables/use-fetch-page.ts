@@ -31,7 +31,10 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
         throw createError({ message: 'can\'t interpret route name during page fetch', status: 500 })
     }
 
-    const { document, error } = await usePrismicFetchDocument<T>(internalRouteType)
+    const [{ document, error }, settings] = await Promise.all([
+        usePrismicFetchDocument<T>(internalRouteType),
+        usePrismicSettingsDocument(),
+    ])
 
     if (!document.value || !document.value?.data) {
         throw createError({
@@ -50,6 +53,7 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
 
     usePrismicHead(document.value)
     usePrismicSeoMeta(document.value)
+    usePrismicSchemaOrg(document.value, settings?.data)
 
     useHead({
         title: document.value.data?.meta_title || `${document.value?.data?.title} | ${config.public.site.name}`,
