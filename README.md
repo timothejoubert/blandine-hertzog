@@ -1,26 +1,18 @@
-# Nuxt 3 Prismic starter
+# Blandine Hertzog
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Portfolio built with Nuxt 4 and Prismic (repository `blandine-hertzog`).
+
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
 --- 
 
 ## Prismic stater roadmap
 
-### Init project
-
-```bash
-npx nuxi@latest init nuxt-starter-timothe
-cd nuxt-starter-timothe
-npx @slicemachine/init@latest --repository nuxt-starter-timothe
-npm run slicemachine
-```
-
 ### Local setup
 * Clone skeleton project [Nuxt | Prismic starter](https://github.com/timothejoubert/nuxt-prismic-skeleton)
 * Update .env file from .sample.env (PRISMIC_REPOSITORY_NAME)
-* Init Slice machine in local (npx @slicemachine/init@latest --repository [repo-name])
 * Push on your github repo
-* Sync slice_model data on prismic repo from local slice machine
+* Edit the content models with the Prismic CLI (`npx prismic --help`), then regenerate the types with `pnpm type-gen`
 
 ### Preprod on netlify
 * Login in your Netlify account

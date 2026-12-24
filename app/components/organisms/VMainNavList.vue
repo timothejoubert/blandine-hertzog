@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { MenuDocument } from '~/prismicio-types'
+import type { MenuDocument } from '~~/prismicio-types'
 
 defineProps<{
     links: MenuDocument['data']['links']

@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+import type { DefaultPageDocument } from '~~/prismicio-types'
 import { components } from '~/slices'
 
-const { document, documentData } = await useFetchPage('default_page')
+const { document, documentData } = await useFetchPage<DefaultPageDocument>('default_page')
 </script>
 
 <template>
@@ -11,11 +12,11 @@ const { document, documentData } = await useFetchPage('default_page')
             :content="documentData.content"
             :media="documentData.image"
         /> 
-        <LazySliceZone
-            v-if="documentData.slices?.length"
-            :slices="documentData.slices"
-            wrapper="main"
-            :components="components"
-        />
+        <main v-if="documentData.slices?.length">
+            <LazySliceZone
+                :slices="documentData.slices"
+                :components="components"
+            />
+        </main>
     </div>
 </template>

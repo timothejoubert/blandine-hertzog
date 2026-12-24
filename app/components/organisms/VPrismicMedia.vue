@@ -1,5 +1,5 @@
 <script lang="ts">
-import { h, type PropType } from 'vue'
+import { h, type Component, type PropType } from 'vue'
 import { type VPrismicVideo, type VPrismicImage, LazyVPrismicVideo, LazyVPrismicImage } from '#components'
 import type { PossibleMedia } from '~/composables/use-prismic-media'
 
@@ -16,7 +16,7 @@ export default defineComponent({
         const { mediaType } = usePrismicMedia(props.media)
 
         // Node data
-        const tag = computed(() => {
+        const tag = computed<string | Component>(() => {
             if (mediaType.value === 'video' || mediaType.value === 'embed_video' || mediaType.value === 'public_video') {
                 return LazyVPrismicVideo
             }
@@ -37,7 +37,7 @@ export default defineComponent({
                 Object.assign(result, {
                     ...props.video,
                     thumbnailProps: props.image,
-                    thumbnail: props.video?.thumbnail || props.image?.document,
+                    thumbnail: props.video?.thumbnail,
                 })
             }
             else if (mediaType.value === 'image') {

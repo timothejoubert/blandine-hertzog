@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import type { MaybeRefOrGetter, PropType } from 'vue'
 import type { ImageOptions } from '@nuxt/image'
-import type { Head } from '@unhead/schema'
 import type { VPictureProps } from '~/components/atoms/VPicture/VPicture.vue'
 
 const props = defineProps({
@@ -10,11 +9,11 @@ const props = defineProps({
     srcset: String,
     format: String,
     quality: String,
-    sizes: [String, Object],
+    sizes: [String, Object] as PropType<string | Record<string, string>>,
     fit: String,
     width: String,
     height: String,
-    modifiers: Object as PropType<Record<string, unknown>>,
+    modifiers: Object as PropType<ImageOptions['modifiers']>,
     preload: {
         type: [Boolean, Object] as PropType<boolean | { fetchPriority?: 'auto' | 'high' | 'low' }>,
         default: undefined,
@@ -26,8 +25,8 @@ const pictureProps = inject<MaybeRefOrGetter<VPictureProps>>('pictureProps')
 
 const $img = useImage()
 
-const options: ImageOptions = computed(() => {
-    if (!pictureProps) return {}
+const options = computed(() => {
+    if (!pictureProps) return
 
     const picturePropsValue = toValue<VPictureProps>(pictureProps)
     const $img = useImage()
@@ -53,8 +52,8 @@ const options: ImageOptions = computed(() => {
 })
 
 const dimensions = computed(() => {
-    const crop = options.value.modifiers?.crop
-    const result: number[] = [options.value.width, options.value.height]
+    const crop = (options.value?.modifiers as Record<string, unknown> | undefined)?.crop
+    const result = [options.value?.width, options.value?.height]
 
     // If the image has a crop modifier, set the width and height.
     if (typeof crop === 'string' && crop.includes('x')) {
@@ -76,7 +75,7 @@ const sources = computed(() => {
     if (!src) return []
 
     const internalFormat
-        = props.format || props.modifiers?.format || picturePropsValue?.format || picturePropsValue?.modifiers?.format
+        = (props.format || props.modifiers?.format || picturePropsValue?.format || picturePropsValue?.modifiers?.format) as string | undefined
     const formats = internalFormat?.split(',') || ($img.options.format?.length ? [...$img.options.format] : ['webp'])
 
     return formats.map((format) => {
@@ -106,21 +105,16 @@ const picturePropsValue = pictureProps && toValue<VPictureProps>(pictureProps)
 const preload = props.preload || (typeof props.preload === 'undefined' && picturePropsValue?.preload)
 
 if (preload) {
-    const link: NonNullable<Head['link']>[number] = {
-        rel: 'preload',
-        as: 'image',
-        imagesrcset: sources.value[0].srcset,
-        nonce: props.nonce,
-        ...(typeof preload !== 'boolean' && preload.fetchPriority
-            ? { fetchpriority: preload.fetchPriority }
-            : {}),
-    }
-
-    if (sources.value?.[0]?.sizes) {
-        link.imagesizes = sources.value[0].sizes
-    }
-
-    useHead({ link: [link] })
+    useHead({
+        link: [{
+            rel: 'preload',
+            as: 'image',
+            imagesrcset: sources.value[0]?.srcset,
+            imagesizes: sources.value[0]?.sizes,
+            nonce: props.nonce,
+            fetchpriority: typeof preload !== 'boolean' ? preload.fetchPriority : undefined,
+        }],
+    })
 }
 </script>
 

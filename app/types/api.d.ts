@@ -1,5 +1,5 @@
-import type { PrismicDocumentWithoutUID, PrismicDocument, PrismicDocumentWithUID } from '@prismicio/types'
-import type { AllDocumentTypes, SettingsDocument, MenuDocument, FooterMenuDocument } from '~/prismicio-types'
+import type { PrismicDocumentWithoutUID, PrismicDocument, PrismicDocumentWithUID } from '@prismicio/client'
+import type { AllDocumentTypes, SettingsDocument, MenuDocument, FooterMenuDocument } from '~~/prismicio-types'
 
 // Document data
 export type DocumentWithUid = IntersectDocument<AllDocumentTypes, PrismicDocumentWithUID>

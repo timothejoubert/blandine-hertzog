@@ -23,7 +23,7 @@ export default defineComponent({
             const result = { ...attrs, ...props.nuxtLinkProps }
 
             if (isRelative.value) {
-                Object.assign(result, { to: url })
+                Object.assign(result, { to: url.value })
             }
             else if (isExternal) {
                 Object.assign(result, {

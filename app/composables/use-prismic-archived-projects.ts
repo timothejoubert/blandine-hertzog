@@ -1,4 +1,4 @@
-import type { ProjectPageDocument } from '~/prismicio-types'
+import type { ProjectPageDocument } from '~~/prismicio-types'
 
 export async function usePrismicArchivedProjects() {
     const projects = useState<(ProjectPageDocument | null)[]>('archived_projects', () => [])

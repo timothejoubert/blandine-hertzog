@@ -60,8 +60,8 @@ export default defineNuxtRouteMiddleware((to) => {
         return '/projets'
     }
 
-    const toRedirectIndex = redirectList.findIndex(redirect => redirect.from.includes(to.path)) 
-    if (toRedirectIndex !== -1) {
-        return navigateTo(redirectList[toRedirectIndex].to, { redirectCode: 301 })
+    const oldPage = redirectList.find(redirect => redirect.from.includes(to.path))
+    if (oldPage) {
+        return navigateTo(oldPage.to, { redirectCode: 301 })
     }
 });

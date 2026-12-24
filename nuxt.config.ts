@@ -1,10 +1,10 @@
 import svgLoader from 'vite-svg-loader'
 import type { Route } from '@prismicio/client'
-import slicemachine from './slicemachine.config.json'
+import { repositoryName } from './prismic.config.json'
 import { version } from './package.json'
-import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from './constants/i18n'
-import { prismicDocumentRoutes } from './constants/prismic-page'
-import { PREVIEW_PATH } from './constants/prismic-preview'
+import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from './app/constants/i18n'
+import { prismicDocumentRoutes } from './app/constants/prismic-page'
+import { PREVIEW_PATH } from './app/constants/prismic-preview'
 
 const isDev = process.env.NODE_ENV === 'development'
 const isProd = process.env.NUXT_PUBLIC_SITE_ENV === 'production'
@@ -19,8 +19,7 @@ export default defineNuxtConfig({
         '@nuxt/icon',
         '@nuxtjs/i18n',
         '@nuxtjs/robots',
-        '@nuxtjs/sitemap', 
-        // '@nuxtjs/fontaine'
+        '@nuxtjs/sitemap',
     ],
     plugins: [],
     components: [
@@ -48,7 +47,7 @@ export default defineNuxtConfig({
             ],
             script: [
                 isProd ? undefined : {
-                    src: `https://static.cdn.prismic.io/prismic.js?new=true&repo=${slicemachine.repositoryName}`,
+                    src: `https://static.cdn.prismic.io/prismic.js?new=true&repo=${repositoryName}`,
                     async: true,
                     defer: true,
                 },
@@ -76,9 +75,6 @@ export default defineNuxtConfig({
             },
         },
     },
-    alias: {
-        '#root': __dirname,
-    },
     ignore: [
         isDev ? undefined : 'pages/_stories/**',
         'assets/backup/**',
@@ -88,7 +84,7 @@ export default defineNuxtConfig({
         asyncContext: true,
         appManifest: false, // We don't need client route rules for now, and Nuxt makes an extra request to get them.
     },
-    compatibilityDate: '2024-07-09',
+    compatibilityDate: '2025-07-15',
     nitro: {
         compressPublicAssets: true,
         minify: true,
@@ -130,6 +126,14 @@ export default defineNuxtConfig({
             },
         },
     },
+    typescript: {
+        // TS 6+ no longer auto-includes every @types package — nuxt.config.ts needs Node's `process` types.
+        nodeTsConfig: {
+            compilerOptions: {
+                types: ['node'],
+            },
+        },
+    },
     vite: {
         css: {
             preprocessorOptions: {
@@ -166,16 +170,10 @@ export default defineNuxtConfig({
     // https://eslint.nuxt.com/packages/module
     eslint: {
         config: {
-            stylistic: {
-                indent: 4,
-            },
+            // Never applied to this codebase so far: turning it on means reformatting every file
+            stylistic: false,
         },
     },
-    // https://nuxt.com/modules/fontaine
-    // Only use generate !font-face build because it cause hydratation warning
-    // fontMetrics: {
-    //     fonts: ['Mango', { family: 'Mongo grotesk', src: '../assets/fonts/mango-grotesk-variable.ttf' }],
-    // },
     // https://i18n.nuxtjs.org/docs/getting-started
     i18n: {
         // strategy: 'prefix_except_default',
@@ -186,13 +184,8 @@ export default defineNuxtConfig({
             code: locale,
             file: `nuxt.${locale}.json`,
         })),
-        // langDir: 'i18n/locales/',
-        lazy: true,
         compilation: {
             strictMessage: false, // Allow value to include HTML
-        },
-        bundle: {
-            optimizeTranslationDirective: false,
         },
     },
     // https://nuxt.com/modules/icon#usage
@@ -205,12 +198,14 @@ export default defineNuxtConfig({
             {
                 normalizeIconName: false,
                 prefix: 'icon',
-                dir: './assets/images/icons',
+                dir: './app/assets/images/icons',
             },
         ],
     },
     // https://image.nuxt.com/get-started/configuration
     image: {
+        // Every image comes from Prismic, served by imgix
+        provider: 'imgix',
         imgix: {
             baseURL: '',
         },
@@ -225,7 +220,8 @@ export default defineNuxtConfig({
             hd: 1920,
             qhd: 2500,
         },
-        // @ts-expect-error not working with [1]
+        // An array is merged with the default [1, 2] and adds 2x candidates to every srcset
+        // @ts-expect-error typed as an array only
         densities: '1',
         presets: {
             default: {
@@ -233,9 +229,8 @@ export default defineNuxtConfig({
             },
         },
     },
-    // minify: true,
     prismic: {
-        endpoint: slicemachine.endpoint,
+        endpoint: repositoryName,
         preview: PREVIEW_PATH,
         toolbar: !isProd,
         clientConfig: {
@@ -254,13 +249,9 @@ export default defineNuxtConfig({
     },
     // https://github.com/rezozero/nuxt-stories
     stories: {
+        root: ['app', 'components', 'stories'],
         pattern: [
             '**/*.stories.vue',
         ],
-    },
-    // https://github.com/nuxt-modules/svg-sprite#options
-    svgSprite: {
-        input: '~/assets/images/icons',
-        output: '~/assets/images/sprites',
     },
 })

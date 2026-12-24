@@ -20,8 +20,8 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
     const route = useRoute()
 
     const config = useRuntimeConfig()
-    const i18nConfig = config.public.i18n
-    const routesNameSeparator = i18nConfig.strategy !== 'no_prefix' ? i18nConfig.routesNameSeparator : undefined
+    // Same condition as the i18n strategy of nuxt.config.ts, which @nuxtjs/i18n 10 no longer exposes at runtime
+    const routesNameSeparator = I18N_LOCALES.length > 1 ? '___' : undefined
 
     const internalRouteType = type || findLocalizedPrismicRouteType(route.name?.toString(), routesNameSeparator)
 

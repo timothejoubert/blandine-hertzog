@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import type Plyr from 'plyr'
-
 const id = useId()
 
-const { documents, index: slideIndex, close, nextSlide, previousSlide } = useMediaViewer()
+const { documents, close, nextSlide, previousSlide } = useMediaViewer()
 
 useEventListener('keyup', onKeyPressed)
 
@@ -12,19 +10,6 @@ function onKeyPressed(event: KeyboardEvent) {
     else if (event.key === 'ArrowLeft') previousSlide()
     else if (event.key === 'ArrowRight') nextSlide()
 }
-
-const plyrInstances = ref<{ index: number, plyr: Plyr }[]>([])
-watch(
-    slideIndex,
-    (currentSlideIndex) => {
-        const inertVideos = plyrInstances.value.find((item) => {
-            return item.index !== currentSlideIndex && !item.plyr.paused
-        })
-
-        if (inertVideos) inertVideos.plyr?.pause()
-    },
-    { flush: 'post' },
-)
 
 const root = ref<HTMLDialogElement | null>(null)
 

@@ -1,13 +1,12 @@
 <script lang="ts">
 import type { ExtractPropTypes } from 'vue'
 import type { ImageOptions } from '@nuxt/image'
-import { imgProps } from '#image/components/_base'
-import { getInt, parseSize } from '#image/utils'
+import { getInt, imgProps, parseSize } from '~/utils/image/image-props'
 
 export const vImgProps = {
     ...imgProps,
     loading: {
-        type: imgProps.loading.type,
+        type: imgProps.loading,
         // overrides NuxtImg default value
         default: 'lazy',
     },
@@ -62,7 +61,7 @@ export default defineComponent({
             auto: 'format,compress',
             width: width.value,
             height: height.value,
-            quality: getInt(props.quality || props.modifiers?.quality) || $img.options.quality,
+            quality: getInt(props.quality || props.modifiers?.quality as string | number | undefined) || $img.options.quality,
             format: props.format || props.modifiers?.format,
         }))
 

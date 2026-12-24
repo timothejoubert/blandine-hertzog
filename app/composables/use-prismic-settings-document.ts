@@ -6,7 +6,7 @@ export async function usePrismicSettingsDocument() {
     const { data } = await useAsyncData(DATA_KEY, () => {
         return prismicClient.getSingle('settings')
     }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data[key] ?? nuxtApp.payload.data[key], 
+        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key], 
         dedupe: 'defer',
         deep: false,
     })

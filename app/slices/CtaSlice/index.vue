@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Content } from '@prismicio/client'
+import { isFilled, type Content } from '@prismicio/client'
 import VSlice from '~/components/molecules/VSlice.vue'
 
 const props = defineProps(
@@ -8,6 +8,7 @@ const props = defineProps(
 
 // HYDRATION
 const primary = computed(() => props.slice.primary)
+const linkUrl = computed(() => isFilled.link(primary.value.link) ? primary.value.link.url : undefined)
 const isMinified = computed(() => props.slice.variation === 'minified')
 </script>
 
@@ -18,8 +19,8 @@ const isMinified = computed(() => props.slice.variation === 'minified')
         :class="$style.root"
     >
         <VCta
-            v-if="isMinified && primary.link?.url"
-            :to="primary.link.url"
+            v-if="isMinified && linkUrl"
+            :to="linkUrl"
             :label="primary.link.text"
             icon-name="auto"
         />
@@ -27,7 +28,7 @@ const isMinified = computed(() => props.slice.variation === 'minified')
             v-else
             :title="primary.title"
             :link-label="primary.link?.text || 'aucun label rempli'"
-            :href="primary.link?.url"
+            :href="linkUrl"
             :class="$style['link-follow']"
         />
     </VSlice>

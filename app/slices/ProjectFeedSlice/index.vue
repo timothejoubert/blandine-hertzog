@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Content } from '@prismicio/client'
 import { isFilled } from '@prismicio/client'
-import type { ProjectPageDocument } from '~/prismicio-types'
+import type { ProjectPageDocument } from '~~/prismicio-types'
 
 
 // UTILS
@@ -17,15 +17,16 @@ const props = defineProps(
 
 // HYDRATION
 const primary = computed(() => props.slice.primary)
+const linkUrl = computed(() => isFilled.link(primary.value.link) ? primary.value.link.url : undefined)
 
 const allProjects = await usePrismicMainProjects()
 
 const manualProjectRelations = computed(() => {
     if (!isFilled.group(primary.value.custom_projects)) return []
 
-    return primary.value.custom_projects?.filter((group) => {
-        return isFilled.contentRelationship(group.project)
-    }).map(group => group.project)
+    return primary.value.custom_projects
+        .map(group => group.project)
+        .filter(project => isFilled.contentRelationship(project))
 })
 
 const projects = computed(() => {
@@ -178,9 +179,9 @@ watch(y, () => {
             <!-- :style="index !== projects.length -1 && { '--card-scroll-percent': projectScrollDist[index] }" -->
         </ul>
         <VCta
-            v-if="primary.link?.url"
-            :to="primary.link.url"
-            :label="primary.link.text || primary.link.url"
+            v-if="linkUrl"
+            :to="linkUrl"
+            :label="primary.link?.text || linkUrl"
             :class="$style.cta"
             icon-name="auto"
         />

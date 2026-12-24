@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { components } from '~/slices'
-import type { ProjectPageDocument } from '~/prismicio-types'
+import type { ProjectPageDocument } from '~~/prismicio-types'
 import VCrossProjects from '~/components/molecules/VCrossProjects.vue'
 
 const { document, documentData } = await useFetchPage<ProjectPageDocument>('project_page')
@@ -75,12 +75,12 @@ const slices = computed(() => documentData?.slices || [])
             class="text-h5 grid-container"
             :class="$style['intro-text']"
         />
-        <LazySliceZone
-            v-if="slices?.length"
-            :slices="slices"
-            :components="components"
-            wrapper="main"
-        />
+        <main v-if="slices?.length">
+            <LazySliceZone
+                :slices="slices"
+                :components="components"
+            />
+        </main>
         <VCrossProjects :current-project-document="document" />
     </div>
 </template>

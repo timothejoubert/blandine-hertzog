@@ -1,5 +1,3 @@
-import type { ReturnType } from 'birpc'
-
 export function splitText(text: string | null | undefined = '') {
     const lines = splitLines(text)
     const words = splitWords(text)

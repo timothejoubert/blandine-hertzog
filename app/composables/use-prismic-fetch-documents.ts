@@ -2,7 +2,7 @@ import { usePrismic } from '@prismicio/vue'
 import type { BuildQueryURLArgs } from '@prismicio/client'
 import type { PrismicDocumentType } from '~/types/api'
 import { prismicDocumentRoutes } from '~/constants/prismic-page'
-import type { AllDocumentTypes } from '~/prismicio-types'
+import type { AllDocumentTypes } from '~~/prismicio-types'
 import { generateHashFromObject } from '~/utils/string/generate-hash-from-object'
 
 export type PrismicFetchDocumentsOptions = Partial<BuildQueryURLArgs>
@@ -23,13 +23,13 @@ export function usePrismicFetchDocuments<T extends AllDocumentTypes>(
 
         return await prismicClient.getByType<T>(prismicDocument, {
             pageSize: size, // default 20
-            routes: prismicDocumentRoutes,
+            routes: [...prismicDocumentRoutes],
             brokenRoute: '/404',
             ...fetchLocaleOption.value,
             ...options,
         })
     }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data[key] ?? nuxtApp.payload.data[key], // no re-fetch data if the key is already in the payload
+        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key], // no re-fetch data if the key is already in the payload
         dedupe: 'defer', // wait for the first request to finish before making another request
         deep: false,
         // lazy: true,

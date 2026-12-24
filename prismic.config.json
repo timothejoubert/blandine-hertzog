@@ -1,0 +1,28 @@
+{
+  "repositoryName": "blandine-hertzog",
+  "libraries": [
+    "./app/slices"
+  ],
+  "routes": [
+    {
+      "type": "home_page",
+      "path": "/:lang?"
+    },
+    {
+      "type": "archive_page",
+      "path": "/:lang?/archive"
+    },
+    {
+      "type": "project_listing_page",
+      "path": "/:lang?/projets"
+    },
+    {
+      "type": "project_page",
+      "path": "/:lang?/projets/:uid"
+    },
+    {
+      "type": "default_page",
+      "path": "/:lang?/:uid"
+    }
+  ]
+}

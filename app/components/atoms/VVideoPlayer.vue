@@ -1,6 +1,4 @@
 <script lang="ts">
-import type Plyr from 'plyr'
-import type { PropType } from 'vue'
 import { videoProps, embedVideoProps, videoAttributes, videoSrc } from '~/utils/video/video-props'
 import { getVideoAttrsValues } from '~/utils/video/video-attributes'
 import { getEmbedSrc } from '~/utils/embed'
@@ -10,7 +8,6 @@ export const vVideoPlayerProps = {
     ...videoAttributes,
     ...embedVideoProps,
     ...videoProps,
-    plyr: { type: Object as PropType<Plyr.Options> },
 }
 
 export default defineComponent({
@@ -31,11 +28,11 @@ export default defineComponent({
             return {
                 width: props.width,
                 height: props.height,
-                playsinline: playsinline.value ? '' : undefined,
-                muted: muted.value ? '' : undefined,
-                loop: loop.value ? '' : undefined,
-                autoplay: autoplay.value ? '' : undefined,
-                controls: controls.value ? '' : undefined,
+                playsinline: playsinline.value || undefined,
+                muted: muted.value || undefined,
+                loop: loop.value || undefined,
+                autoplay: autoplay.value || undefined,
+                controls: controls.value ? true : undefined,
             }
         })
 

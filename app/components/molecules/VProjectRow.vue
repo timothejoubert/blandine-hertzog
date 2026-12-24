@@ -1,5 +1,5 @@
 <script  lang="ts" setup>
-import type { ProjectPageDocument } from '~/prismicio-types'
+import type { ProjectPageDocument } from '~~/prismicio-types'
 
 interface VProjectCardProps {
     project: ProjectPageDocument | null

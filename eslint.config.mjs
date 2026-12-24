@@ -1,4 +1,3 @@
-// import stylistic from '@stylistic/eslint-plugin'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
@@ -16,16 +15,6 @@ export default withNuxt(
     rules: {
         'vue/multi-word-component-names': 'off',
     },
-}).override('nuxt/stylistic', {
-    files: ['slices/**.vue'],
-    rules: {
-        '@stylistic/function-paren-newline': ['error', 'consistent'],
-        // '@stylistic/indent': ['error', 4],
-        // 'no-tabs': 0,
-        // '@stylistic/allowIndentationTabs': ['off'],
-        // '@stylistic/quotes': ['error', 'single', { allowTemplateLiterals: true }],
-        // '@stylistic/semi': ['error', 'never'],
-    },
 }).override('nuxt/vue/rules', {
     rules: {
         'vue/max-len': ['warn', {
@@ -42,6 +31,12 @@ export default withNuxt(
         '@typescript-eslint/no-empty-object-type': ['error', {
             allowInterfaces: 'with-single-extends',
         }],
+    },
+}).append({
+    // The Prismic CLI names every slice component `<SliceName>/index.vue`
+    files: ['app/slices/**/index.vue'],
+    rules: {
+        'vue/multi-word-component-names': 'off',
     },
 }).append({
     files: ['**/layouts/default.vue'],

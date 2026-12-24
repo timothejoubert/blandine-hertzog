@@ -1,6 +1,6 @@
 <script  lang="ts" setup>
 import { parseDate } from '~/utils/prismic/prismic-date'
-import type { ArchivePageDocument, ProjectPageDocument } from '~/prismicio-types'
+import type { ArchivePageDocument, ProjectPageDocument } from '~~/prismicio-types'
 import { components } from '~/slices'
 
 const { document, documentData } = await useFetchPage<ArchivePageDocument>('archive_page')
@@ -19,7 +19,7 @@ const projectGroups = computed(() => {
         }
         else if (projectYear in yearGroup) {
             // Fetched projects order is desc
-            yearGroup[projectYear].push(project)
+            yearGroup[projectYear]?.push(project)
         }
 
         return yearGroup

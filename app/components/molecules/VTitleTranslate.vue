@@ -1,5 +1,5 @@
 <script  lang="ts">
-import type { MaybeRefOrGetter } from 'vue'
+import type { MaybeRefOrGetter, PropType } from 'vue'
 import { ClientOnly } from '#components'
 import {ease} from '~/utils/ease'
 
@@ -85,7 +85,7 @@ export default defineComponent({
                     [
                         h('div', 
                             { 
-                                ref: (el) => wrapper.value = el, 
+                                ref: el => wrapper.value = el as HTMLElement | null, 
                                 class: $style.wrapper,
                             }, 
                             Array.from({ length: 3 }).map(() => {

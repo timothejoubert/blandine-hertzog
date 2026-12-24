@@ -2,7 +2,7 @@ import type {
     LocationAsRelativeRaw,
     _RouteRecordBase,
 } from 'vue-router'
-import type { ContentRelationshipField } from '@prismicio/types'
+import type { ContentRelationshipField } from '@prismicio/client'
 import type { PrismicReachableDocumentType, ReachableDocument } from '~/types/api'
 import type { PrismicDocumentRoute } from '~/constants/prismic-page'
 import { isPrismicDocumentRoute } from '~/utils/prismic/route-resolver'

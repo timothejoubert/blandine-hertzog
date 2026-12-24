@@ -1,5 +1,5 @@
 <script  lang="ts" setup>
-import type { ImageField } from '@prismicio/types'
+import type { ImageField } from '@prismicio/client'
 import type { VTextContent } from '~/components/atoms/VText.vue'
 
 defineProps<{

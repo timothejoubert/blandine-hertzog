@@ -6,7 +6,7 @@ import type { SplitText } from '~/utils/split-text'
 export default defineComponent({
     inheritAttrs: false,
     props: {
-        content: { type: [String, null, undefined], required: true },
+        content: { type: [String, null] as PropType<string | null | undefined>, required: true },
         rawSRR: Boolean,
         render: String as PropType<'all' | 'lines' | 'words' | 'chars'>,
     },
@@ -51,7 +51,7 @@ export default defineComponent({
                 })
             }
             else if (splitTextData.all.length === 1) {
-                renderNodes = renderLine(splitTextData.all[0])
+                renderNodes = splitTextData.all.flatMap(line => renderLine(line))
             }
             else {
                 renderNodes = splitTextData.all.map(line => renderLine(line))

@@ -1,5 +1,5 @@
 <script  lang="ts" setup>
-import type { HomePageDocument } from '~/prismicio-types'
+import type { HomePageDocument } from '~~/prismicio-types'
 import { components } from '~/slices'
 
 const { documentData } = await useFetchPage<HomePageDocument>('home_page')
@@ -14,11 +14,11 @@ const { documentData } = await useFetchPage<HomePageDocument>('home_page')
             :embed-field="documentData.media[0]?.video_embed"
             :image-field="documentData.media[0]?.image"
         />
-        <LazySliceZone
-            v-if="documentData.slices?.length"
-            :slices="documentData.slices"
-            :components="components"
-            wrapper="main"
-        />
+        <main v-if="documentData.slices?.length">
+            <LazySliceZone
+                :slices="documentData.slices"
+                :components="components"
+            />
+        </main>
     </div>
 </template>

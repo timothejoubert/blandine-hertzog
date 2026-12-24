@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import type VTitleTranslate from '~/components/molecules/VTitleTranslate.vue'
-
 const state = useSplashScreenState()
 
 const LOCK_CLASS = 'splash-screen-displayed'
@@ -32,7 +30,7 @@ function onAfterLeave() {
     state.value = 'done'
 }
 
-const vTitleTranslate = useTemplateRef<InstanceType<typeof VTitleTranslate>>('vTitleTranslate')
+const vTitleTranslate = useTemplateRef<{ slideTop: () => void }>('vTitleTranslate')
 const counter = ref(0)
 const { pause, resume } = useIntervalFn(
     () => {
@@ -42,9 +40,8 @@ const { pause, resume } = useIntervalFn(
             pause()
             state.value = 'done'
         }
-        else if(vTitleTranslate.value) {
-            const fnDirection = counter.value % 2 ? 'slideTop' : 'slideTop'
-            vTitleTranslate.value[fnDirection]?.()
+        else {
+            vTitleTranslate.value?.slideTop?.()
         }
     }, 
     1000

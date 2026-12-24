@@ -7,16 +7,7 @@ const titleSplitted = computed(() => {
     const words = props.title.split(' ')
     const halfIndex = Math.ceil(words.length / 2)
 
-    return words.reduce((acc, curr, i) => {
-        if (i < halfIndex) {
-            acc[0].push(curr)
-        }
-        else {
-            acc[1].push(curr)
-        }
-
-        return acc
-    }, [[], []] as string[][])
+    return [words.slice(0, halfIndex).join(' '), words.slice(halfIndex).join(' ')]
 })
 
 const { y } = useWindowScroll()
@@ -27,12 +18,12 @@ const { y } = useWindowScroll()
         :class="$style.root"
         class="text-h1"
     >
-        {{ titleSplitted[0].join(' ') }}
+        {{ titleSplitted[0] }}
         <VAsterisk
             :class="$style.asterix"
             :style="{ rotate: `${y / 5}deg` }"
         />
-        {{ titleSplitted[1].join(' ') }}
+        {{ titleSplitted[1] }}
     </h1>
 </template>
 

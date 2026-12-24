@@ -1,8 +1,7 @@
 import { joinURL } from 'ufo'
 
 export function getFormattedLocale(localeCode: string) {
-    if (localeCode.split('-').length) return localeCode.split('-')[0]
-    else return localeCode
+    return localeCode.split('-')[0] || localeCode
 }
 
 export function useLocale() {

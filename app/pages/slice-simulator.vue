@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { SliceSimulator } from '@slicemachine/adapter-nuxt/simulator'
 import { components } from '~/slices'
 
 // import themeProperties from '~/assets/scss/export/_themes.module.scss'

@@ -1,6 +1,7 @@
-import type { Client, ClientConfig } from '@prismicio/client'
-import {createClient} from "@prismicio/client"
-import { I18N_LOCALES } from '../../constants/i18n'
+import { createClient, type Client, type Route } from '@prismicio/client'
+import { I18N_LOCALES } from '../../app/constants/i18n'
+import { prismicDocumentRoutes } from '../../app/constants/prismic-page'
+import { repositoryName } from '../../prismic.config.json'
 
 export async function getSitemap(apiClient: Client, locale?: { multi: boolean, current: string }) {
     const fetchOptions = { pageSize: 60}
@@ -13,19 +14,12 @@ export async function getSitemap(apiClient: Client, locale?: { multi: boolean, c
     return urls
 }
 
-function getPrismicClient(endpoint: string, config: ClientConfig) {
-    return createClient(endpoint, config)
-}
-
-export default defineSitemapEventHandler(async (event) => {
-//   console.log('----- event ------', event)
-  const runtimeConfig = event.context.nitro.runtimeConfig
-  const prismicData = runtimeConfig.public.prismic
-  
-  const apiClient = getPrismicClient(prismicData.endpoint, prismicData.clientConfig)
+export default defineSitemapEventHandler(async () => {
+  const apiClient = createClient(repositoryName, { routes: [...prismicDocumentRoutes] as Route[] })
 
     if(I18N_LOCALES.length > 1) {
-        return I18N_LOCALES.map((locale: string) => getSitemap(apiClient, { current: locale, multi: true}))
+        const urls = await Promise.all(I18N_LOCALES.map(locale => getSitemap(apiClient, { current: locale, multi: true })))
+        return urls.flat()
     }
 
     return getSitemap(apiClient)

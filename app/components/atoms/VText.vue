@@ -1,23 +1,21 @@
 <script lang="ts" setup>
-import type { KeyTextField, RichTextField, RTTextNodeBase } from '@prismicio/types'
-import type { VueRichTextSerializer } from '@prismicio/vue'
+import type { KeyTextField, RichTextField, RTTextNodeBase } from '@prismicio/client'
+import type { RichTextComponents } from '@prismicio/vue'
 import { isFilled } from '@prismicio/client'
-// import { RichTextNodeType } from '@prismicio/types'
+// import { RichTextNodeType } from '@prismicio/client'
 
 export type VTextContent = string | RichTextField | KeyTextField | null
 
 interface VTextProps {
     tag?: string
     content?: VTextContent
-    richTextSerializer?: VueRichTextSerializer | null
+    richTextSerializer?: RichTextComponents | null
 }
 
 // Use custom rendered component
 // https://prismic.io/docs/fields/rich-text
 const props = withDefaults(defineProps<VTextProps>(), {
-    richTextSerializer: {
-        hyperlink: undefined
-    },
+    richTextSerializer: () => ({ hyperlink: undefined }),
 })
 
 const slots = useSlots()
@@ -50,13 +48,15 @@ const flatRichTextContent = computed(() => {
     >
         <slot>{{ flatRichTextContent ? flatRichTextContent : content }}</slot>
     </component>
-    <PrismicRichText
+    <div
         v-else-if="!!richTextFilled?.length"
-        :class="[$style.root, $attrs.class]"
-        :field="richTextFilled"
-        wrapper="div"
-        :components="richTextSerializer || undefined"
-    />
+        :class="$style.root"
+    >
+        <PrismicRichText
+            :field="richTextFilled"
+            :components="richTextSerializer || undefined"
+        />
+    </div>
 </template>
 
 <style lang="scss" module>

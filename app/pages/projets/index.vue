@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ProjectListingPageDocument } from '~/prismicio-types'
+import type { ProjectListingPageDocument } from '~~/prismicio-types'
 import { components } from '~/slices'
 
 const { document, documentData } = await useFetchPage<ProjectListingPageDocument>('project_listing_page')
@@ -24,7 +24,14 @@ const isDefaultSelected = computed(() => {
 })
 
 watch(activeTags, (value) => {
+    if (String(value) === String(queryValues.value)) return
+
     router.replace({ ...route, query: { ...route.query, [TAG_QUERY_KEY]: value } })
+})
+
+// On a prerendered page, Nuxt only exposes the URL query once hydration is done
+watch(queryValues, (values) => {
+    if (values.length) activeTags.value = values
 })
 
 // Project

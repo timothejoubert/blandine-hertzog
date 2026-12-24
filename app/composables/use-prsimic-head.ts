@@ -1,5 +1,5 @@
 import { joinURL } from 'ufo'
-import type { Link, Script } from '@unhead/schema'
+import type { Link, Script } from '@unhead/vue'
 import { getFormattedLocale } from '~/composables/use-locale'
 import { I18N_DEFAULT_LOCALE } from '~/constants/i18n'
 import type { ReachableDocument } from '~/types/api'
@@ -12,7 +12,7 @@ export function usePrismicHead(webResponse?: ReachableDocument) {
     const siteUrl = runtimeConfig.public.site.url
 
 
-    const script: (Script<['script']> | string)[] = []
+    const script: (Script | string)[] = []
     const link: Link[] = [
         {
             rel: 'canonical',
@@ -33,7 +33,7 @@ export function usePrismicHead(webResponse?: ReachableDocument) {
         const locale = formattedLocale === I18N_DEFAULT_LOCALE ? '' : formattedLocale
 
         link.push({
-            hid: `alternate-${alternateLink.lang}`,
+            key: `alternate-${alternateLink.lang}`,
             rel: 'alternate',
             hreflang: alternateLink.lang,
             href: joinURL(siteUrl, locale, route.path),

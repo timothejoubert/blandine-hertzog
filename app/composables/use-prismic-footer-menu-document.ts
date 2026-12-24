@@ -1,4 +1,4 @@
-import type { MenuDocument } from '~/prismicio-types'
+import type { MenuDocument } from '~~/prismicio-types'
 
 const DATA_KEY = 'footer-menu-document'
 export async function usePrismicFooterMenuDocument() {

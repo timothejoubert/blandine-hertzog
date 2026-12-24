@@ -3,7 +3,7 @@ import type { PropType } from 'vue'
 import pick from 'lodash/pick'
 import type * as Prismic from "@prismicio/client";
 import { VImg, VPicture } from '#components'
-import { imgProps, pictureProps } from '#image/components/_base'
+import { imgProps, pictureProps } from '~/utils/image/image-props'
 import { imgixProviderAttributes } from '~/utils/image/imgix'
 
 export const vPrismicImageProps = {

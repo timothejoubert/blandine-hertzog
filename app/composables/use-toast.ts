@@ -10,10 +10,10 @@ export function useToast() {
     const toasts = useState<ToastData[]>('toast-list', () => [])
 
     function addToast(newToast: ToastData) {
-        const index = toasts.value.findIndex(t => t.id === newToast.id)
+        const existingToast = toasts.value.find(t => t.id === newToast.id)
 
-        if (index !== -1) {
-            toasts.value[index].repeat = (toasts.value[index].repeat || 0) + 1
+        if (existingToast) {
+            existingToast.repeat = (existingToast.repeat || 0) + 1
             return
         }
 

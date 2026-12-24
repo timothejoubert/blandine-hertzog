@@ -23,7 +23,7 @@ const arrowNode = computed(() => {
 
 const nodes = computed(() => {
     const words = props.title.split(' ').map(word => (createTextVNode(word)))
-    words.splice(1, 0, 'br')
+    words.splice(1, 0, h('br'))
     words.splice(2, 0, arrowNode.value)
 
     return words

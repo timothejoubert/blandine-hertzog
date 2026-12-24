@@ -4,7 +4,7 @@ export function useRouteQuery(queryKey: string, allowMultipleValue: boolean = fa
 
     const queryValues = computed(() => {
         const query = route.query[queryKey]
-        return (Array.isArray(query) ? query : [query]).filter(q => !!q)
+        return (Array.isArray(query) ? query : [query]).filter((q): q is string => !!q)
     })
 
     const hasQuery = computed(() => !!queryValues.value.length)

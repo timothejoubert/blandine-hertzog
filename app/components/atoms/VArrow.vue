@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { PropType } from 'vue'
+import type { Component, PropType } from 'vue'
 import { NuxtLink, VIcon } from '#components'
 
 export const vArrowProps = {
@@ -22,7 +22,7 @@ export default defineComponent({
     setup(props) {
         const $style = useCssModule()
 
-        const rootTag = computed(() => {
+        const rootTag = computed<string | Component>(() => {
             if (props.tag) return props.tag
             else if (props.href) return 'a'
             else if (props.to) return NuxtLink
