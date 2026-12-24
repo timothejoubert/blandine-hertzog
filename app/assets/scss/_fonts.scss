@@ -3,7 +3,7 @@
 @font-face {
     font-display: swap;
     font-family: $font-mango;
-    src: url('~/assets/fonts/mango-grotesk-variable.ttf') format('truetype');
+    src: url('~/assets/fonts/mango-grotesk-variable.woff2') format('woff2');
 }
 
 @font-face {
@@ -13,50 +13,50 @@
     src: url('~/assets/fonts/hanken-grotesk-variable.woff2') format('woff2-variations');
 }
 
-// Build result from nuxtjs/fontaine
+// Build result from nuxtjs/fontaine, rescaled to the width of the 400 weight: the font file defaults to 900
 @font-face { 
-    ascent-override: 122.2498%; 
-    descent-override: 34.23%; 
+    ascent-override: 147.8832%; 
+    descent-override: 41.4074%; 
     font-family: $font-mango-fallback; 
-    line-gap-override: 16.3%; 
-    size-adjust: 61.3498%; 
+    line-gap-override: 19.7178%; 
+    size-adjust: 50.7157%; 
     src: local("Segoe UI"); 
 } 
 
 @font-face {
-    ascent-override: 122.6537%;
-    descent-override: 34.343%;
+    ascent-override: 148.3717%;
+    descent-override: 41.5440%;
     font-family: $font-mango-fallback; 
     line-gap-override:
-    16.3538%;
-    size-adjust: 61.1477%;
+    19.7829%;
+    size-adjust: 50.5487%;
     src: local("Roboto"); 
 } 
 
 @font-face {
-    ascent-override: 124.0809%;
-    descent-override: 34.7426%;
+    ascent-override: 150.0982%;
+    descent-override: 42.0274%;
     font-family:$font-mango-fallback;
-    line-gap-override: 16.5441%;
-    size-adjust: 60.4444%;
+    line-gap-override: 20.0131%;
+    size-adjust: 49.9673%;
     src: local("Helvetica Neue");
 }
 
 @font-face { 
-     ascent-override: 122.923%;
-     descent-override: 34.4184%;
+     ascent-override: 148.6975%;
+     descent-override: 41.6353%;
     font-family: $font-mango-fallback; 
-     line-gap-override: 16.3897%;
-     size-adjust: 61.0138%;
+     line-gap-override: 19.8263%;
+     size-adjust: 50.4380%;
      src: local("Arial"); 
 } 
 
 @font-face { 
-    ascent-override: 130.6985%; 
-    descent-override: 36.5956%; 
+    ascent-override: 158.1034%; 
+    descent-override: 44.2690%; 
     font-family: $font-mango-fallback;
-    line-gap-override: 17.4265%; 
-    size-adjust: 57.384%; 
+    line-gap-override: 21.0805%; 
+    size-adjust: 47.4373%; 
     src: local("Noto Sans"); 
 } 
 

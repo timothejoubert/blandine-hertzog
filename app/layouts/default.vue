@@ -1,11 +1,17 @@
 <script  lang="ts" setup>
 import themeProperties from '~/assets/scss/export/_themes.module.scss'
+import titleFontUrl from '~/assets/fonts/mango-grotesk-variable.woff2?url'
 import elementId from '~/constants/element-id'
 
 const route = useRoute()
 const isSliceSimulatorRoute = computed(() => route.name === 'slice-simulator')
 
 useRouteTitleFocus()
+
+// Titles wrap differently in the fallback font: loading this one early avoids a layout shift
+useHead({
+    link: [{ rel: 'preload', as: 'font', type: 'font/woff2', href: titleFontUrl, crossorigin: '' }],
+})
 
 // useRuntimeConfig in callOnce create [nuxt] instance unavailable error
 // callOnce(async () => {
