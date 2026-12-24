@@ -110,7 +110,7 @@ function openFullscreen() {
                 @click="onVideoClicked"
             >
                 <VIcon
-                    :name="isPaused ? 'pause' : 'play'"
+                    :name="isPaused ? 'play' : 'pause'"
                     width="20"
                     height="20"
                 />
