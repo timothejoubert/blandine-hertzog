@@ -53,8 +53,10 @@ export async function useFetchPage<T extends ReachableDocument>(type?: PrismicDo
     usePrismicSeoMeta(document.value)
     usePrismicSchemaOrg(document.value, settings.value?.data)
 
+    const siteName = config.public.site.name
+    const pageTitle = document.value.data.meta_title || document.value.data.title || siteName
     useHead({
-        title: document.value.data?.meta_title || `${document.value?.data?.title} | ${config.public.site.name}`,
+        title: pageTitle.includes(siteName) ? pageTitle : `${pageTitle} | ${siteName}`,
     })
 
     // Follows a refresh (Prismic preview), and keeps the page on screen when its data is cleared or fails to reload
